@@ -1,0 +1,301 @@
+log_id,invoice_id,action_type,action_status,confidence_score,remarks,processed_at
+1,1001,Data Extraction,Success,97.12,Synthetic invoice fields extracted.,2026-10-17 01:17:09
+2,1002,Data Extraction,Success,90.82,Synthetic invoice fields extracted.,2026-08-22 03:17:22
+3,1003,Data Extraction,Success,91.54,Synthetic invoice fields extracted.,2026-08-29 17:57:44
+4,1004,Data Extraction,Success,97.11,Synthetic invoice fields extracted.,2026-07-12 13:59:09
+5,1005,Data Extraction,Success,96.33,Synthetic invoice fields extracted.,2026-10-12 16:28:03
+6,1006,Data Extraction,Success,97.39,Synthetic invoice fields extracted.,2026-09-28 23:53:09
+7,1007,Data Extraction,Success,93.16,Synthetic invoice fields extracted.,2026-08-02 18:36:24
+8,1008,Data Extraction,Success,91.06,Synthetic invoice fields extracted.,2026-07-22 12:16:01
+9,1009,Data Extraction,Success,90.05,Synthetic invoice fields extracted.,2026-10-27 23:47:06
+10,1010,Data Extraction,Success,93.08,Synthetic invoice fields extracted.,2026-09-24 02:20:15
+11,1011,Data Extraction,Success,93.60,Synthetic invoice fields extracted.,2026-08-05 00:13:44
+12,1012,Data Extraction,Success,92.69,Synthetic invoice fields extracted.,2026-12-03 23:45:33
+13,1013,Data Extraction,Success,91.32,Synthetic invoice fields extracted.,2026-07-13 11:30:23
+14,1014,Data Extraction,Success,91.87,Synthetic invoice fields extracted.,2026-08-29 10:49:18
+15,1015,Data Extraction,Success,94.48,Synthetic invoice fields extracted.,2026-12-03 14:53:52
+16,1016,Data Extraction,Success,95.54,Synthetic invoice fields extracted.,2026-10-08 11:33:26
+17,1017,Data Extraction,Success,94.08,Synthetic invoice fields extracted.,2026-09-01 20:07:51
+18,1018,Data Extraction,Success,90.26,Synthetic invoice fields extracted.,2026-07-14 18:34:35
+19,1019,Data Extraction,Success,93.54,Synthetic invoice fields extracted.,2026-11-17 13:10:19
+20,1020,Data Extraction,Success,90.93,Synthetic invoice fields extracted.,2026-08-15 13:23:39
+21,1021,Data Extraction,Success,95.97,Synthetic invoice fields extracted.,2026-10-11 22:40:19
+22,1022,Data Extraction,Success,93.24,Synthetic invoice fields extracted.,2026-08-05 09:08:59
+23,1023,Data Extraction,Success,93.85,Synthetic invoice fields extracted.,2026-11-26 05:05:47
+24,1024,Data Extraction,Success,92.92,Synthetic invoice fields extracted.,2026-09-13 18:58:51
+25,1025,Data Extraction,Success,93.87,Synthetic invoice fields extracted.,2026-12-03 13:52:50
+26,1026,Data Extraction,Success,90.85,Synthetic invoice fields extracted.,2026-10-09 09:27:42
+27,1027,Data Extraction,Success,99.00,Synthetic invoice fields extracted.,2026-11-18 11:40:01
+28,1028,Data Extraction,Success,99.04,Synthetic invoice fields extracted.,2026-11-28 09:19:04
+29,1029,Data Extraction,Success,99.77,Synthetic invoice fields extracted.,2026-10-21 04:36:54
+30,1030,Data Extraction,Success,95.71,Synthetic invoice fields extracted.,2026-10-19 14:37:51
+31,1031,Data Extraction,Success,91.69,Synthetic invoice fields extracted.,2026-10-31 12:47:30
+32,1032,Data Extraction,Success,93.80,Synthetic invoice fields extracted.,2026-10-25 06:22:02
+33,1033,Data Extraction,Success,91.39,Synthetic invoice fields extracted.,2026-10-08 13:46:03
+34,1034,Data Extraction,Success,93.01,Synthetic invoice fields extracted.,2026-06-27 13:31:26
+35,1035,Data Extraction,Success,94.93,Synthetic invoice fields extracted.,2026-10-18 17:17:39
+36,1036,Data Extraction,Success,90.63,Synthetic invoice fields extracted.,2026-10-28 04:53:16
+37,1037,Data Extraction,Success,94.34,Synthetic invoice fields extracted.,2026-11-30 12:44:22
+38,1038,Data Extraction,Success,94.21,Synthetic invoice fields extracted.,2026-11-04 02:58:55
+39,1039,Data Extraction,Success,94.84,Synthetic invoice fields extracted.,2026-08-13 09:34:08
+40,1040,Data Extraction,Success,90.77,Synthetic invoice fields extracted.,2026-06-28 02:06:13
+41,1041,Data Extraction,Success,92.51,Synthetic invoice fields extracted.,2026-07-27 11:58:19
+42,1042,Data Extraction,Success,92.46,Synthetic invoice fields extracted.,2026-08-14 12:42:16
+43,1043,Data Extraction,Success,96.24,Synthetic invoice fields extracted.,2026-11-05 21:59:09
+44,1044,Data Extraction,Success,95.93,Synthetic invoice fields extracted.,2026-11-17 12:15:29
+45,1045,Data Extraction,Success,91.95,Synthetic invoice fields extracted.,2026-08-21 11:08:42
+46,1046,Data Extraction,Success,91.07,Synthetic invoice fields extracted.,2026-12-18 09:50:54
+47,1047,Data Extraction,Success,93.04,Synthetic invoice fields extracted.,2026-08-27 10:52:11
+48,1048,Data Extraction,Success,99.48,Synthetic invoice fields extracted.,2026-08-29 15:03:35
+49,1049,Data Extraction,Success,93.32,Synthetic invoice fields extracted.,2026-06-23 15:37:38
+50,1050,Data Extraction,Success,96.20,Synthetic invoice fields extracted.,2026-07-27 16:35:00
+51,1051,Data Extraction,Success,98.03,Synthetic invoice fields extracted.,2026-12-08 09:01:34
+52,1052,Data Extraction,Success,93.29,Synthetic invoice fields extracted.,2026-07-20 06:46:21
+53,1053,Data Extraction,Success,93.34,Synthetic invoice fields extracted.,2026-10-10 10:25:11
+54,1054,Data Extraction,Success,98.15,Synthetic invoice fields extracted.,2026-10-28 02:37:12
+55,1055,Data Extraction,Success,98.59,Synthetic invoice fields extracted.,2026-09-08 06:57:45
+56,1056,Data Extraction,Success,99.73,Synthetic invoice fields extracted.,2026-07-05 23:27:49
+57,1057,Data Extraction,Success,91.36,Synthetic invoice fields extracted.,2026-07-20 00:21:21
+58,1058,Data Extraction,Success,93.20,Synthetic invoice fields extracted.,2026-11-13 08:20:17
+59,1059,Data Extraction,Success,99.46,Synthetic invoice fields extracted.,2026-10-23 09:58:03
+60,1060,Data Extraction,Success,92.01,Synthetic invoice fields extracted.,2026-06-28 10:02:40
+61,1061,Data Extraction,Success,93.14,Synthetic invoice fields extracted.,2026-07-10 06:47:38
+62,1062,Data Extraction,Success,99.64,Synthetic invoice fields extracted.,2026-11-14 08:18:18
+63,1063,Data Extraction,Success,99.68,Synthetic invoice fields extracted.,2026-10-03 11:24:02
+64,1064,Data Extraction,Success,92.91,Synthetic invoice fields extracted.,2026-08-03 05:45:50
+65,1065,Data Extraction,Success,96.94,Synthetic invoice fields extracted.,2026-09-03 12:21:54
+66,1066,Data Extraction,Success,94.91,Synthetic invoice fields extracted.,2026-09-11 23:44:00
+67,1067,Data Extraction,Success,95.75,Synthetic invoice fields extracted.,2026-09-18 13:18:53
+68,1068,Data Extraction,Success,92.42,Synthetic invoice fields extracted.,2026-08-27 15:51:45
+69,1069,Data Extraction,Success,93.76,Synthetic invoice fields extracted.,2026-07-23 00:45:09
+70,1070,Data Extraction,Success,98.16,Synthetic invoice fields extracted.,2026-09-02 07:44:40
+71,1071,Data Extraction,Success,93.93,Synthetic invoice fields extracted.,2026-08-21 23:30:27
+72,1072,Data Extraction,Success,91.14,Synthetic invoice fields extracted.,2026-11-09 14:03:11
+73,1073,Data Extraction,Success,95.63,Synthetic invoice fields extracted.,2026-08-24 10:54:21
+74,1074,Data Extraction,Success,95.92,Synthetic invoice fields extracted.,2026-11-20 07:29:18
+75,1075,Data Extraction,Success,95.45,Synthetic invoice fields extracted.,2026-10-10 16:20:59
+76,1076,Data Extraction,Success,96.81,Synthetic invoice fields extracted.,2026-10-16 05:46:35
+77,1077,Data Extraction,Success,95.50,Synthetic invoice fields extracted.,2026-07-08 23:06:02
+78,1078,Data Extraction,Success,99.52,Synthetic invoice fields extracted.,2026-12-10 23:50:42
+79,1079,Data Extraction,Success,94.61,Synthetic invoice fields extracted.,2026-07-02 16:20:49
+80,1080,Data Extraction,Success,97.08,Synthetic invoice fields extracted.,2026-07-22 16:13:37
+81,1081,Data Extraction,Success,94.38,Synthetic invoice fields extracted.,2026-07-23 00:45:19
+82,1082,Data Extraction,Success,92.91,Synthetic invoice fields extracted.,2026-11-15 23:05:53
+83,1083,Data Extraction,Success,96.92,Synthetic invoice fields extracted.,2026-10-20 10:30:24
+84,1084,Data Extraction,Success,98.18,Synthetic invoice fields extracted.,2026-07-02 03:04:56
+85,1085,Data Extraction,Success,97.95,Synthetic invoice fields extracted.,2026-10-31 08:05:38
+86,1086,Data Extraction,Success,94.09,Synthetic invoice fields extracted.,2026-07-08 07:22:10
+87,1087,Data Extraction,Success,94.99,Synthetic invoice fields extracted.,2026-08-14 07:15:48
+88,1088,Data Extraction,Success,96.33,Synthetic invoice fields extracted.,2026-09-16 12:13:42
+89,1089,Data Extraction,Success,92.42,Synthetic invoice fields extracted.,2026-10-29 00:01:48
+90,1090,Data Extraction,Success,96.58,Synthetic invoice fields extracted.,2026-09-12 19:13:27
+91,1091,Data Extraction,Success,97.15,Synthetic invoice fields extracted.,2026-09-24 18:31:11
+92,1092,Data Extraction,Success,97.88,Synthetic invoice fields extracted.,2026-10-18 08:21:05
+93,1093,Data Extraction,Success,90.74,Synthetic invoice fields extracted.,2026-09-16 07:14:50
+94,1094,Data Extraction,Success,99.90,Synthetic invoice fields extracted.,2026-09-10 21:24:30
+95,1095,Data Extraction,Success,94.79,Synthetic invoice fields extracted.,2026-08-14 12:13:19
+96,1096,Data Extraction,Success,94.00,Synthetic invoice fields extracted.,2026-08-03 07:47:47
+97,1097,Data Extraction,Success,95.06,Synthetic invoice fields extracted.,2026-11-16 01:27:44
+98,1098,Data Extraction,Success,99.19,Synthetic invoice fields extracted.,2026-09-29 22:52:44
+99,1099,Data Extraction,Success,96.91,Synthetic invoice fields extracted.,2026-07-14 13:36:00
+100,1100,Data Extraction,Success,95.43,Synthetic invoice fields extracted.,2026-08-28 11:47:39
+101,1101,Data Extraction,Success,97.90,Synthetic invoice fields extracted.,2026-09-13 22:42:53
+102,1102,Data Extraction,Success,93.59,Synthetic invoice fields extracted.,2026-07-13 23:57:21
+103,1103,Data Extraction,Success,98.95,Synthetic invoice fields extracted.,2026-08-16 11:11:47
+104,1104,Data Extraction,Success,95.36,Synthetic invoice fields extracted.,2026-11-01 03:53:48
+105,1105,Data Extraction,Success,96.38,Synthetic invoice fields extracted.,2026-11-01 05:08:50
+106,1106,Data Extraction,Success,90.85,Synthetic invoice fields extracted.,2026-10-15 15:22:41
+107,1107,Data Extraction,Success,97.68,Synthetic invoice fields extracted.,2026-09-24 23:02:42
+108,1108,Data Extraction,Success,96.57,Synthetic invoice fields extracted.,2026-10-02 18:51:47
+109,1109,Data Extraction,Success,93.55,Synthetic invoice fields extracted.,2026-10-30 00:14:07
+110,1110,Data Extraction,Success,96.46,Synthetic invoice fields extracted.,2026-08-21 08:30:38
+111,1111,Data Extraction,Success,90.44,Synthetic invoice fields extracted.,2026-07-01 06:49:56
+112,1112,Data Extraction,Success,99.83,Synthetic invoice fields extracted.,2026-08-04 06:51:45
+113,1113,Data Extraction,Success,96.77,Synthetic invoice fields extracted.,2026-09-07 05:13:59
+114,1114,Data Extraction,Success,93.99,Synthetic invoice fields extracted.,2026-10-16 20:13:44
+115,1115,Data Extraction,Success,97.52,Synthetic invoice fields extracted.,2026-07-03 02:28:28
+116,1116,Data Extraction,Success,99.65,Synthetic invoice fields extracted.,2026-06-23 22:59:47
+117,1117,Data Extraction,Success,94.30,Synthetic invoice fields extracted.,2026-08-01 03:51:10
+118,1118,Data Extraction,Success,90.11,Synthetic invoice fields extracted.,2026-08-19 23:53:17
+119,1119,Data Extraction,Success,92.58,Synthetic invoice fields extracted.,2026-08-02 11:35:38
+120,1120,Data Extraction,Success,95.10,Synthetic invoice fields extracted.,2026-11-18 11:16:48
+121,1121,Data Extraction,Success,95.18,Synthetic invoice fields extracted.,2026-07-19 02:43:57
+122,1122,Data Extraction,Success,95.80,Synthetic invoice fields extracted.,2026-11-17 20:25:12
+123,1123,Data Extraction,Success,95.75,Synthetic invoice fields extracted.,2026-08-11 01:58:45
+124,1124,Data Extraction,Success,94.45,Synthetic invoice fields extracted.,2026-08-17 16:05:37
+125,1125,Data Extraction,Success,93.91,Synthetic invoice fields extracted.,2026-08-25 04:19:59
+126,1126,Data Extraction,Success,97.72,Synthetic invoice fields extracted.,2026-07-15 18:20:23
+127,1127,Data Extraction,Success,95.88,Synthetic invoice fields extracted.,2026-06-23 23:11:46
+128,1128,Data Extraction,Success,95.00,Synthetic invoice fields extracted.,2026-09-27 01:09:21
+129,1129,Data Extraction,Success,93.45,Synthetic invoice fields extracted.,2026-11-14 12:30:37
+130,1130,Data Extraction,Success,90.25,Synthetic invoice fields extracted.,2026-09-14 02:10:12
+131,1131,Data Extraction,Success,91.04,Synthetic invoice fields extracted.,2026-07-26 13:58:09
+132,1132,Data Extraction,Success,94.16,Synthetic invoice fields extracted.,2026-07-17 13:13:16
+133,1133,Data Extraction,Success,99.61,Synthetic invoice fields extracted.,2026-09-04 07:04:02
+134,1134,Data Extraction,Success,91.16,Synthetic invoice fields extracted.,2026-10-03 21:11:09
+135,1135,Data Extraction,Success,99.40,Synthetic invoice fields extracted.,2026-11-06 02:31:04
+136,1136,Data Extraction,Success,91.42,Synthetic invoice fields extracted.,2026-08-06 03:33:57
+137,1137,Data Extraction,Success,93.12,Synthetic invoice fields extracted.,2026-09-27 14:33:49
+138,1138,Data Extraction,Success,94.55,Synthetic invoice fields extracted.,2026-10-08 23:00:45
+139,1139,Data Extraction,Success,92.07,Synthetic invoice fields extracted.,2026-12-01 06:53:03
+140,1140,Data Extraction,Success,94.82,Synthetic invoice fields extracted.,2026-10-30 04:30:08
+141,1141,Data Extraction,Success,94.76,Synthetic invoice fields extracted.,2026-11-26 00:20:14
+142,1142,Data Extraction,Success,94.38,Synthetic invoice fields extracted.,2026-08-30 05:42:39
+143,1143,Data Extraction,Success,96.96,Synthetic invoice fields extracted.,2026-07-06 11:04:06
+144,1144,Data Extraction,Success,93.19,Synthetic invoice fields extracted.,2026-09-07 13:39:28
+145,1145,Data Extraction,Success,93.00,Synthetic invoice fields extracted.,2026-12-06 19:17:06
+146,1146,Data Extraction,Success,98.09,Synthetic invoice fields extracted.,2026-11-13 13:20:07
+147,1147,Data Extraction,Success,91.15,Synthetic invoice fields extracted.,2026-06-30 16:18:54
+148,1148,Data Extraction,Success,98.48,Synthetic invoice fields extracted.,2026-09-15 04:06:10
+149,1149,Data Extraction,Success,96.47,Synthetic invoice fields extracted.,2026-06-26 02:30:50
+150,1150,Data Extraction,Success,96.76,Synthetic invoice fields extracted.,2026-09-19 17:46:56
+151,1151,Data Extraction,Success,91.64,Synthetic invoice fields extracted.,2026-12-18 08:06:01
+152,1152,Data Extraction,Success,99.83,Synthetic invoice fields extracted.,2026-07-07 14:02:17
+153,1153,Data Extraction,Success,92.44,Synthetic invoice fields extracted.,2026-12-06 20:53:45
+154,1154,Data Extraction,Success,91.74,Synthetic invoice fields extracted.,2026-08-22 06:08:25
+155,1155,Data Extraction,Success,91.60,Synthetic invoice fields extracted.,2026-10-12 06:24:15
+156,1156,Data Extraction,Success,95.59,Synthetic invoice fields extracted.,2026-09-13 19:46:55
+157,1157,Data Extraction,Success,99.58,Synthetic invoice fields extracted.,2026-10-11 19:24:30
+158,1158,Data Extraction,Success,92.32,Synthetic invoice fields extracted.,2026-09-08 23:55:10
+159,1159,Data Extraction,Success,94.05,Synthetic invoice fields extracted.,2026-11-07 05:40:37
+160,1160,Data Extraction,Success,91.84,Synthetic invoice fields extracted.,2026-10-24 18:26:55
+161,1161,Data Extraction,Success,96.40,Synthetic invoice fields extracted.,2026-09-11 13:46:01
+162,1162,Data Extraction,Success,94.32,Synthetic invoice fields extracted.,2026-08-17 16:24:39
+163,1163,Data Extraction,Success,90.29,Synthetic invoice fields extracted.,2026-07-14 19:55:08
+164,1164,Data Extraction,Success,96.13,Synthetic invoice fields extracted.,2026-09-09 02:45:34
+165,1165,Data Extraction,Success,91.97,Synthetic invoice fields extracted.,2026-06-26 12:22:14
+166,1166,Data Extraction,Success,95.92,Synthetic invoice fields extracted.,2026-08-24 12:42:05
+167,1167,Data Extraction,Success,93.88,Synthetic invoice fields extracted.,2026-07-25 20:09:33
+168,1168,Data Extraction,Success,97.04,Synthetic invoice fields extracted.,2026-11-25 01:36:14
+169,1169,Data Extraction,Success,92.06,Synthetic invoice fields extracted.,2026-10-20 11:50:41
+170,1170,Data Extraction,Success,97.52,Synthetic invoice fields extracted.,2026-09-19 19:22:45
+171,1171,Data Extraction,Success,98.08,Synthetic invoice fields extracted.,2026-12-01 00:41:38
+172,1172,Data Extraction,Success,90.63,Synthetic invoice fields extracted.,2026-11-03 08:59:16
+173,1173,Data Extraction,Success,91.02,Synthetic invoice fields extracted.,2026-12-18 01:36:35
+174,1174,Data Extraction,Success,98.71,Synthetic invoice fields extracted.,2026-08-31 17:31:40
+175,1175,Data Extraction,Success,91.87,Synthetic invoice fields extracted.,2026-07-09 13:53:14
+176,1176,Data Extraction,Success,93.26,Synthetic invoice fields extracted.,2026-09-15 06:23:47
+177,1177,Data Extraction,Success,94.57,Synthetic invoice fields extracted.,2026-12-03 10:45:16
+178,1178,Data Extraction,Success,92.62,Synthetic invoice fields extracted.,2026-07-13 00:31:48
+179,1179,Data Extraction,Success,98.62,Synthetic invoice fields extracted.,2026-08-08 17:06:33
+180,1180,Data Extraction,Success,95.27,Synthetic invoice fields extracted.,2026-09-15 01:34:19
+181,1181,Data Extraction,Success,96.38,Synthetic invoice fields extracted.,2026-10-14 19:30:40
+182,1182,Data Extraction,Success,95.96,Synthetic invoice fields extracted.,2026-09-08 05:24:13
+183,1183,Data Extraction,Success,96.11,Synthetic invoice fields extracted.,2026-10-02 05:00:52
+184,1184,Data Extraction,Success,95.86,Synthetic invoice fields extracted.,2026-07-07 17:41:39
+185,1185,Data Extraction,Success,93.48,Synthetic invoice fields extracted.,2026-09-07 07:34:43
+186,1186,Data Extraction,Success,98.45,Synthetic invoice fields extracted.,2026-12-08 12:06:36
+187,1187,Data Extraction,Success,96.17,Synthetic invoice fields extracted.,2026-08-21 17:09:23
+188,1188,Data Extraction,Success,98.13,Synthetic invoice fields extracted.,2026-11-14 06:52:28
+189,1189,Data Extraction,Success,97.05,Synthetic invoice fields extracted.,2026-08-27 09:25:07
+190,1190,Data Extraction,Success,92.97,Synthetic invoice fields extracted.,2026-08-04 11:46:22
+191,1191,Data Extraction,Success,96.14,Synthetic invoice fields extracted.,2026-08-26 03:23:04
+192,1192,Data Extraction,Success,90.85,Synthetic invoice fields extracted.,2026-11-20 18:07:28
+193,1193,Data Extraction,Success,91.34,Synthetic invoice fields extracted.,2026-07-25 02:43:38
+194,1194,Data Extraction,Success,91.18,Synthetic invoice fields extracted.,2026-07-07 07:07:33
+195,1195,Data Extraction,Success,93.05,Synthetic invoice fields extracted.,2026-09-29 14:11:48
+196,1196,Data Extraction,Success,91.83,Synthetic invoice fields extracted.,2026-10-23 10:12:47
+197,1197,Data Extraction,Success,96.93,Synthetic invoice fields extracted.,2026-07-14 14:34:29
+198,1198,Data Extraction,Success,95.10,Synthetic invoice fields extracted.,2026-10-03 11:58:11
+199,1199,Data Extraction,Success,94.18,Synthetic invoice fields extracted.,2026-09-29 11:43:15
+200,1200,Data Extraction,Success,91.38,Synthetic invoice fields extracted.,2026-07-30 02:49:44
+201,1001,Invoice Validation,Success,93.83,Validation completed. Review missing invoice file if applicable.,2026-12-15 09:04:41
+202,1002,Invoice Validation,Success,91.86,Validation completed. Review missing invoice file if applicable.,2026-11-20 04:39:28
+203,1003,Invoice Validation,Success,96.35,Validation completed. Review missing invoice file if applicable.,2026-08-29 07:22:44
+204,1004,Invoice Validation,Success,96.93,Validation completed. Review missing invoice file if applicable.,2026-08-29 15:24:56
+205,1005,Invoice Validation,Success,96.45,Validation completed. Review missing invoice file if applicable.,2026-11-10 17:00:16
+206,1006,Invoice Validation,Success,99.99,Validation completed. Review missing invoice file if applicable.,2026-11-28 11:44:57
+207,1007,Invoice Validation,Success,95.54,Validation completed. Review missing invoice file if applicable.,2026-10-25 19:09:16
+208,1008,Invoice Validation,Success,94.89,Validation completed. Review missing invoice file if applicable.,2026-11-27 17:31:11
+209,1009,Invoice Validation,Success,91.40,Validation completed. Review missing invoice file if applicable.,2026-07-21 03:27:24
+210,1010,Invoice Validation,Success,93.14,Validation completed. Review missing invoice file if applicable.,2026-08-07 08:15:53
+211,1011,Duplicate Check,Success,94.51,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-07-12 10:16:33
+212,1012,Duplicate Check,Success,90.54,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-07-20 21:39:06
+213,1013,Duplicate Check,Success,93.59,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-08-11 04:04:14
+214,1014,Duplicate Check,Success,90.10,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-07-30 18:31:31
+215,1015,Duplicate Check,Success,91.36,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-07-26 03:44:10
+216,1016,Duplicate Check,Success,98.14,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-10-17 10:33:17
+217,1017,Duplicate Check,Success,99.63,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-07-22 03:35:49
+218,1018,Duplicate Check,Success,95.05,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-11-17 02:01:56
+219,1019,Duplicate Check,Success,94.94,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-11-16 21:04:43
+220,1020,Duplicate Check,Success,96.84,Duplicate invoice number detected for this vendor. Flagged for manual review; not approved for payment.,2026-10-27 18:03:56
+221,1021,Invoice Validation,Success,94.15,Validation completed. Review missing invoice file if applicable.,2026-07-07 02:20:38
+222,1022,Invoice Validation,Success,98.39,Validation completed. Review missing invoice file if applicable.,2026-07-26 20:43:58
+223,1023,Invoice Validation,Success,94.88,Validation completed. Review missing invoice file if applicable.,2026-11-19 12:54:19
+224,1024,Invoice Validation,Success,90.83,Validation completed. Review missing invoice file if applicable.,2026-10-22 09:37:32
+225,1025,Invoice Validation,Success,90.31,Validation completed. Review missing invoice file if applicable.,2026-09-26 09:55:28
+226,1026,Invoice Validation,Success,97.60,Validation completed. Review missing invoice file if applicable.,2026-09-20 13:21:00
+227,1027,Invoice Validation,Success,92.92,Validation completed. Review missing invoice file if applicable.,2026-11-15 23:08:40
+228,1028,Invoice Validation,Success,92.75,Validation completed. Review missing invoice file if applicable.,2026-10-09 22:22:11
+229,1029,Invoice Validation,Success,95.37,Validation completed. Review missing invoice file if applicable.,2026-11-17 00:27:23
+230,1030,Invoice Validation,Success,91.68,Validation completed. Review missing invoice file if applicable.,2026-10-12 23:41:21
+231,1031,Invoice Validation,Success,94.57,Validation completed. Review missing invoice file if applicable.,2026-09-17 15:13:20
+232,1032,Invoice Validation,Success,97.42,Validation completed. Review missing invoice file if applicable.,2026-11-01 17:29:03
+233,1033,Invoice Validation,Success,97.65,Validation completed. Review missing invoice file if applicable.,2026-12-18 22:02:35
+234,1034,Invoice Validation,Success,95.49,Validation completed. Review missing invoice file if applicable.,2026-12-10 17:48:52
+235,1035,Invoice Validation,Success,91.13,Validation completed. Review missing invoice file if applicable.,2026-10-10 01:53:40
+236,1036,Invoice Validation,Success,91.14,Validation completed. Review missing invoice file if applicable.,2026-10-25 07:43:52
+237,1037,Invoice Validation,Success,97.74,Validation completed. Review missing invoice file if applicable.,2026-10-23 19:52:37
+238,1038,Invoice Validation,Success,98.22,Validation completed. Review missing invoice file if applicable.,2026-10-21 17:39:16
+239,1039,Invoice Validation,Success,93.66,Validation completed. Review missing invoice file if applicable.,2026-08-24 05:25:54
+240,1040,Invoice Validation,Success,98.22,Validation completed. Review missing invoice file if applicable.,2026-12-07 06:51:16
+241,1041,Invoice Validation,Success,90.42,Validation completed. Review missing invoice file if applicable.,2026-10-22 06:13:01
+242,1042,Invoice Validation,Success,97.18,Validation completed. Review missing invoice file if applicable.,2026-08-22 20:29:10
+243,1043,Invoice Validation,Success,95.46,Validation completed. Review missing invoice file if applicable.,2026-07-21 18:41:04
+244,1044,Invoice Validation,Success,99.89,Validation completed. Review missing invoice file if applicable.,2026-09-15 20:36:55
+245,1045,Invoice Validation,Success,91.02,Validation completed. Review missing invoice file if applicable.,2026-07-05 17:24:33
+246,1046,Invoice Validation,Success,98.29,Validation completed. Review missing invoice file if applicable.,2026-09-21 12:30:10
+247,1047,Invoice Validation,Success,97.51,Validation completed. Review missing invoice file if applicable.,2026-09-16 08:00:40
+248,1048,Invoice Validation,Success,92.97,Validation completed. Review missing invoice file if applicable.,2026-10-23 01:38:24
+249,1049,Invoice Validation,Success,99.98,Validation completed. Review missing invoice file if applicable.,2026-08-20 06:25:03
+250,1050,Invoice Validation,Success,94.49,Validation completed. Review missing invoice file if applicable.,2026-11-24 02:20:15
+251,1051,Invoice Validation,Success,93.48,Validation completed. Review missing invoice file if applicable.,2026-08-14 19:14:39
+252,1052,Invoice Validation,Success,98.16,Validation completed. Review missing invoice file if applicable.,2026-10-15 07:23:17
+253,1053,Invoice Validation,Success,94.39,Validation completed. Review missing invoice file if applicable.,2026-07-03 08:57:11
+254,1054,Invoice Validation,Success,99.93,Validation completed. Review missing invoice file if applicable.,2026-08-29 19:20:30
+255,1055,Invoice Validation,Success,97.75,Validation completed. Review missing invoice file if applicable.,2026-09-28 23:32:00
+256,1056,Invoice Validation,Success,92.37,Validation completed. Review missing invoice file if applicable.,2026-07-06 20:55:32
+257,1057,Invoice Validation,Success,98.10,Validation completed. Review missing invoice file if applicable.,2026-08-21 17:46:39
+258,1058,Invoice Validation,Success,95.87,Validation completed. Review missing invoice file if applicable.,2026-09-20 03:02:53
+259,1059,Invoice Validation,Success,93.50,Validation completed. Review missing invoice file if applicable.,2026-09-18 05:14:36
+260,1060,Invoice Validation,Success,97.10,Validation completed. Review missing invoice file if applicable.,2026-06-29 18:26:04
+261,1061,Invoice Validation,Success,96.32,Validation completed. Review missing invoice file if applicable.,2026-07-03 12:17:56
+262,1062,Invoice Validation,Success,91.66,Validation completed. Review missing invoice file if applicable.,2026-09-02 01:36:50
+263,1063,Invoice Validation,Success,91.39,Validation completed. Review missing invoice file if applicable.,2026-11-30 23:09:34
+264,1064,Invoice Validation,Success,92.06,Validation completed. Review missing invoice file if applicable.,2026-08-17 05:02:53
+265,1065,Invoice Validation,Success,92.07,Validation completed. Review missing invoice file if applicable.,2026-07-07 08:45:52
+266,1066,Invoice Validation,Success,90.59,Validation completed. Review missing invoice file if applicable.,2026-10-25 15:32:08
+267,1067,Invoice Validation,Success,93.50,Validation completed. Review missing invoice file if applicable.,2026-12-07 06:52:09
+268,1068,Invoice Validation,Success,92.81,Validation completed. Review missing invoice file if applicable.,2026-12-05 13:07:41
+269,1069,Invoice Validation,Success,95.38,Validation completed. Review missing invoice file if applicable.,2026-07-09 23:59:03
+270,1070,Invoice Validation,Success,93.23,Validation completed. Review missing invoice file if applicable.,2026-10-19 21:19:08
+271,1071,Invoice Validation,Success,97.03,Validation completed. Review missing invoice file if applicable.,2026-10-15 19:47:05
+272,1072,Invoice Validation,Success,92.89,Validation completed. Review missing invoice file if applicable.,2026-09-28 22:16:46
+273,1073,Invoice Validation,Success,92.67,Validation completed. Review missing invoice file if applicable.,2026-09-05 02:59:25
+274,1074,Invoice Validation,Success,98.57,Validation completed. Review missing invoice file if applicable.,2026-09-20 07:33:53
+275,1075,Invoice Validation,Success,99.85,Validation completed. Review missing invoice file if applicable.,2026-10-13 03:42:11
+276,1076,Invoice Validation,Success,96.79,Validation completed. Review missing invoice file if applicable.,2026-10-08 02:28:25
+277,1077,Invoice Validation,Success,90.95,Validation completed. Review missing invoice file if applicable.,2026-11-23 05:18:38
+278,1078,Invoice Validation,Success,99.62,Validation completed. Review missing invoice file if applicable.,2026-11-12 22:47:37
+279,1079,Invoice Validation,Success,97.85,Validation completed. Review missing invoice file if applicable.,2026-12-13 10:15:38
+280,1080,Invoice Validation,Success,99.18,Validation completed. Review missing invoice file if applicable.,2026-06-30 10:21:06
+281,1081,Invoice Validation,Success,99.91,Validation completed. Review missing invoice file if applicable.,2026-09-17 19:04:59
+282,1082,Invoice Validation,Success,98.66,Validation completed. Review missing invoice file if applicable.,2026-12-15 23:39:07
+283,1083,Invoice Validation,Success,91.27,Validation completed. Review missing invoice file if applicable.,2026-11-26 17:11:16
+284,1084,Invoice Validation,Success,98.65,Validation completed. Review missing invoice file if applicable.,2026-10-11 11:17:07
+285,1085,Invoice Validation,Success,92.49,Validation completed. Review missing invoice file if applicable.,2026-10-27 00:57:17
+286,1086,Invoice Validation,Success,97.11,Validation completed. Review missing invoice file if applicable.,2026-07-29 00:25:54
+287,1087,Invoice Validation,Success,98.28,Validation completed. Review missing invoice file if applicable.,2026-08-23 21:35:43
+288,1088,Invoice Validation,Success,97.61,Validation completed. Review missing invoice file if applicable.,2026-10-17 22:42:13
+289,1089,Invoice Validation,Success,96.76,Validation completed. Review missing invoice file if applicable.,2026-09-22 19:45:50
+290,1090,Invoice Validation,Success,94.89,Validation completed. Review missing invoice file if applicable.,2026-09-27 19:42:47
+291,1091,Invoice Validation,Success,95.77,Validation completed. Review missing invoice file if applicable.,2026-07-21 18:14:08
+292,1092,Invoice Validation,Success,92.68,Validation completed. Review missing invoice file if applicable.,2026-07-04 11:31:28
+293,1093,Invoice Validation,Success,94.14,Validation completed. Review missing invoice file if applicable.,2026-09-17 22:45:43
+294,1094,Invoice Validation,Success,94.52,Validation completed. Review missing invoice file if applicable.,2026-07-12 13:31:33
+295,1095,Invoice Validation,Success,96.33,Validation completed. Review missing invoice file if applicable.,2026-11-26 22:33:05
+296,1096,Invoice Validation,Success,98.79,Validation completed. Review missing invoice file if applicable.,2026-12-14 01:24:25
+297,1097,Invoice Validation,Success,90.93,Validation completed. Review missing invoice file if applicable.,2026-12-02 01:37:57
+298,1098,Invoice Validation,Success,95.15,Validation completed. Review missing invoice file if applicable.,2026-08-28 03:42:29
+299,1099,Invoice Validation,Success,92.78,Validation completed. Review missing invoice file if applicable.,2026-11-08 04:07:26
+300,1100,Invoice Validation,Success,99.35,Validation completed. Review missing invoice file if applicable.,2026-07-08 20:10:28

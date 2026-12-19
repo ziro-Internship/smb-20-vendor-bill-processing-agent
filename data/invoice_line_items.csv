@@ -1,0 +1,401 @@
+item_id,invoice_id,item_description,quantity,unit_price,tax_rate,line_total
+1,1001,Cloud Hosting Services,2,6860.00,12,15366.40
+2,1001,Laptop and Computer Equipment,6,6379.00,12,42866.88
+3,1002,Laptop and Computer Equipment,3,9488.00,5,29887.20
+4,1002,Software Development Services,9,10072.00,18,106964.64
+5,1003,Printing and Packaging,8,3861.00,5,32432.40
+6,1003,Networking Equipment,5,15881.00,12,88933.60
+7,1004,Office Stationery,1,8773.00,12,9825.76
+8,1004,Office Stationery,2,13630.00,12,30531.20
+9,1005,Printing and Packaging,1,5471.00,5,5744.55
+10,1005,Office Stationery,5,3291.00,5,17277.75
+11,1006,Printing and Packaging,7,20367.00,18,168231.42
+12,1006,Networking Equipment,4,17623.00,12,78951.04
+13,1007,Printing and Packaging,10,14551.00,12,162971.20
+14,1007,Office Stationery,10,2473.00,18,29181.40
+15,1008,Office Stationery,4,9171.00,18,43287.12
+16,1008,Consulting Services,3,8359.00,5,26330.85
+17,1009,Printing and Packaging,1,13886.00,12,15552.32
+18,1009,Cloud Hosting Services,8,10043.00,5,84361.20
+19,1010,Office Stationery,5,23535.00,12,131796.00
+20,1010,Printing and Packaging,4,9168.00,18,43272.96
+21,1011,Consulting Services,4,14430.00,5,60606.00
+22,1011,IT Maintenance Services,4,21721.00,5,91228.20
+23,1012,Printing and Packaging,1,5936.00,12,6648.32
+24,1012,Office Stationery,10,9957.00,12,111518.40
+25,1013,IT Maintenance Services,5,23428.00,12,131196.80
+26,1013,Networking Equipment,9,18194.00,12,183395.52
+27,1014,Transportation Services,1,14656.00,18,17294.08
+28,1014,Office Stationery,10,8704.00,5,91392.00
+29,1015,IT Maintenance Services,10,19738.00,5,207249.00
+30,1015,Networking Equipment,10,1818.00,5,19089.00
+31,1016,Printing and Packaging,8,9614.00,5,80757.60
+32,1016,Office Stationery,7,21300.00,12,166992.00
+33,1017,Office Stationery,7,11421.00,12,89540.64
+34,1017,Networking Equipment,3,11307.00,12,37991.52
+35,1018,Networking Equipment,7,18525.00,5,136158.75
+36,1018,Transportation Services,2,10806.00,12,24205.44
+37,1019,Consulting Services,7,17362.00,5,127610.70
+38,1019,Cloud Hosting Services,8,14041.00,5,117944.40
+39,1020,Networking Equipment,10,16834.00,18,198641.20
+40,1020,Consulting Services,1,7170.00,12,8030.40
+41,1021,Networking Equipment,5,14856.00,18,87650.40
+42,1021,Printing and Packaging,2,1445.00,18,3410.20
+43,1022,Laptop and Computer Equipment,3,10682.00,18,37814.28
+44,1022,Cloud Hosting Services,9,13869.00,5,131062.05
+45,1023,Networking Equipment,2,21724.00,5,45620.40
+46,1023,IT Maintenance Services,5,17174.00,18,101326.60
+47,1024,Networking Equipment,8,15973.00,5,134173.20
+48,1024,Cloud Hosting Services,9,5239.00,12,52809.12
+49,1025,Office Furniture,3,2787.00,12,9364.32
+50,1025,Laptop and Computer Equipment,6,17137.00,12,115160.64
+51,1026,Networking Equipment,5,19732.00,18,116418.80
+52,1026,Networking Equipment,3,15132.00,18,53567.28
+53,1027,Networking Equipment,9,18307.00,12,184534.56
+54,1027,Cloud Hosting Services,6,6681.00,18,47301.48
+55,1028,Transportation Services,4,13960.00,5,58632.00
+56,1028,Office Furniture,8,23608.00,12,211527.68
+57,1029,Software Development Services,3,16730.00,5,52699.50
+58,1029,Office Stationery,9,19839.00,12,199977.12
+59,1030,Software Development Services,9,15472.00,5,146210.40
+60,1030,Office Stationery,7,21955.00,5,161369.25
+61,1031,Office Furniture,5,11593.00,18,68398.70
+62,1031,Consulting Services,2,11266.00,18,26587.76
+63,1032,Networking Equipment,6,21038.00,18,148949.04
+64,1032,Office Stationery,9,1676.00,18,17799.12
+65,1033,Office Stationery,5,7954.00,18,46928.60
+66,1033,Office Stationery,7,3725.00,18,30768.50
+67,1034,Transportation Services,5,1448.00,5,7602.00
+68,1034,Transportation Services,1,10113.00,12,11326.56
+69,1035,Printing and Packaging,4,17905.00,12,80214.40
+70,1035,Office Stationery,3,6070.00,5,19120.50
+71,1036,Cloud Hosting Services,7,20806.00,18,171857.56
+72,1036,Cloud Hosting Services,8,19608.00,5,164707.20
+73,1037,Laptop and Computer Equipment,5,15559.00,12,87130.40
+74,1037,Consulting Services,8,9925.00,18,93692.00
+75,1038,IT Maintenance Services,8,11823.00,18,111609.12
+76,1038,Networking Equipment,7,23120.00,12,181260.80
+77,1039,Cloud Hosting Services,7,16333.00,5,120047.55
+78,1039,Printing and Packaging,7,19240.00,12,150841.60
+79,1040,Office Furniture,5,1218.00,18,7186.20
+80,1040,Laptop and Computer Equipment,5,765.00,18,4513.50
+81,1041,Printing and Packaging,8,9878.00,5,82975.20
+82,1041,Cloud Hosting Services,6,7676.00,18,54346.08
+83,1042,Laptop and Computer Equipment,3,21086.00,5,66420.90
+84,1042,Printing and Packaging,5,14944.00,5,78456.00
+85,1043,Transportation Services,3,3453.00,12,11602.08
+86,1043,Software Development Services,7,6255.00,5,45974.25
+87,1044,IT Maintenance Services,6,17894.00,18,126689.52
+88,1044,IT Maintenance Services,3,8920.00,12,29971.20
+89,1045,Office Stationery,6,4273.00,12,28714.56
+90,1045,Office Furniture,3,7892.00,18,27937.68
+91,1046,IT Maintenance Services,2,13429.00,5,28200.90
+92,1046,Transportation Services,9,4549.00,12,45853.92
+93,1047,Transportation Services,5,19654.00,12,110062.40
+94,1047,Networking Equipment,2,22613.00,5,47487.30
+95,1048,Cloud Hosting Services,9,11248.00,18,119453.76
+96,1048,IT Maintenance Services,2,21320.00,12,47756.80
+97,1049,Laptop and Computer Equipment,2,5080.00,5,10668.00
+98,1049,Office Stationery,5,16642.00,5,87370.50
+99,1050,Networking Equipment,9,4945.00,12,49845.60
+100,1050,Consulting Services,6,22470.00,18,159087.60
+101,1051,Office Stationery,3,14094.00,18,49892.76
+102,1051,IT Maintenance Services,8,20673.00,12,185230.08
+103,1052,Networking Equipment,6,7619.00,12,51199.68
+104,1052,Transportation Services,4,12384.00,5,52012.80
+105,1053,IT Maintenance Services,6,2484.00,12,16692.48
+106,1053,Office Stationery,4,4502.00,12,20168.96
+107,1054,Transportation Services,10,1199.00,5,12589.50
+108,1054,Cloud Hosting Services,4,4626.00,18,21834.72
+109,1055,Cloud Hosting Services,9,7288.00,18,77398.56
+110,1055,Printing and Packaging,4,11266.00,5,47317.20
+111,1056,IT Maintenance Services,3,4759.00,18,16846.86
+112,1056,Laptop and Computer Equipment,3,4102.00,18,14521.08
+113,1057,Transportation Services,6,8296.00,18,58735.68
+114,1057,Laptop and Computer Equipment,1,6209.00,12,6954.08
+115,1058,Office Stationery,7,17738.00,5,130374.30
+116,1058,Consulting Services,8,15189.00,12,136093.44
+117,1059,Printing and Packaging,8,17009.00,5,142875.60
+118,1059,Consulting Services,1,24330.00,18,28709.40
+119,1060,Office Furniture,1,2493.00,12,2792.16
+120,1060,Networking Equipment,7,22982.00,5,168917.70
+121,1061,Transportation Services,8,2908.00,5,24427.20
+122,1061,Software Development Services,10,5360.00,5,56280.00
+123,1062,Transportation Services,10,18468.00,18,217922.40
+124,1062,IT Maintenance Services,7,20075.00,18,165819.50
+125,1063,Office Stationery,10,14596.00,5,153258.00
+126,1063,Office Furniture,9,24120.00,5,227934.00
+127,1064,Networking Equipment,4,14059.00,12,62984.32
+128,1064,Office Stationery,7,14131.00,18,116722.06
+129,1065,Transportation Services,6,22294.00,12,149815.68
+130,1065,Office Stationery,3,23005.00,12,77296.80
+131,1066,Office Stationery,2,3554.00,12,7960.96
+132,1066,Laptop and Computer Equipment,6,4763.00,18,33722.04
+133,1067,Office Stationery,9,18905.00,12,190562.40
+134,1067,Office Furniture,7,12086.00,18,99830.36
+135,1068,Transportation Services,5,20174.00,12,112974.40
+136,1068,Cloud Hosting Services,2,19437.00,18,45871.32
+137,1069,Transportation Services,8,7848.00,5,65923.20
+138,1069,IT Maintenance Services,9,12544.00,5,118540.80
+139,1070,Printing and Packaging,7,18881.00,18,155957.06
+140,1070,IT Maintenance Services,9,1360.00,18,14443.20
+141,1071,Transportation Services,5,23526.00,12,131745.60
+142,1071,Software Development Services,6,700.00,5,4410.00
+143,1072,Laptop and Computer Equipment,7,2780.00,5,20433.00
+144,1072,Cloud Hosting Services,2,24948.00,18,58877.28
+145,1073,Transportation Services,8,11670.00,5,98028.00
+146,1073,Printing and Packaging,5,24145.00,12,135212.00
+147,1074,Printing and Packaging,1,5598.00,5,5877.90
+148,1074,IT Maintenance Services,1,22584.00,5,23713.20
+149,1075,Networking Equipment,7,16414.00,18,135579.64
+150,1075,Consulting Services,7,9451.00,5,69464.85
+151,1076,Printing and Packaging,7,4133.00,12,32402.72
+152,1076,IT Maintenance Services,8,17766.00,18,167711.04
+153,1077,Laptop and Computer Equipment,7,20138.00,5,148014.30
+154,1077,Software Development Services,4,10376.00,5,43579.20
+155,1078,Laptop and Computer Equipment,5,11251.00,5,59067.75
+156,1078,Software Development Services,8,24978.00,12,223802.88
+157,1079,Consulting Services,9,23557.00,5,222613.65
+158,1079,Office Stationery,9,22390.00,12,225691.20
+159,1080,Networking Equipment,1,14794.00,5,15533.70
+160,1080,Office Furniture,2,10758.00,18,25388.88
+161,1081,Office Furniture,7,9986.00,5,73397.10
+162,1081,Printing and Packaging,1,11142.00,5,11699.10
+163,1082,Office Stationery,6,3387.00,12,22760.64
+164,1082,Office Furniture,4,14776.00,18,69742.72
+165,1083,Transportation Services,7,10667.00,18,88109.42
+166,1083,Office Stationery,4,11413.00,5,47934.60
+167,1084,Cloud Hosting Services,2,17886.00,18,42210.96
+168,1084,Software Development Services,6,12004.00,18,84988.32
+169,1085,Software Development Services,3,8887.00,5,27994.05
+170,1085,Office Stationery,10,5509.00,18,65006.20
+171,1086,Printing and Packaging,8,15702.00,18,148226.88
+172,1086,Printing and Packaging,8,22819.00,18,215411.36
+173,1087,Office Stationery,6,5446.00,12,36597.12
+174,1087,IT Maintenance Services,8,14990.00,18,141505.60
+175,1088,Office Stationery,1,12032.00,18,14197.76
+176,1088,Laptop and Computer Equipment,5,15630.00,12,87528.00
+177,1089,Office Stationery,5,3014.00,18,17782.60
+178,1089,Office Furniture,10,19966.00,18,235598.80
+179,1090,Networking Equipment,9,24712.00,5,233528.40
+180,1090,Transportation Services,10,21859.00,5,229519.50
+181,1091,Networking Equipment,9,5443.00,5,51436.35
+182,1091,Office Stationery,2,11753.00,18,27737.08
+183,1092,Networking Equipment,3,1782.00,5,5613.30
+184,1092,Printing and Packaging,8,17672.00,18,166823.68
+185,1093,Office Furniture,6,9769.00,12,65647.68
+186,1093,Laptop and Computer Equipment,6,22746.00,18,161041.68
+187,1094,Office Stationery,6,2659.00,12,17868.48
+188,1094,IT Maintenance Services,9,22729.00,12,229108.32
+189,1095,Office Stationery,10,5427.00,12,60782.40
+190,1095,Transportation Services,10,22245.00,5,233572.50
+191,1096,Office Stationery,7,4725.00,18,39028.50
+192,1096,Transportation Services,5,18814.00,12,105358.40
+193,1097,Office Furniture,9,3562.00,18,37828.44
+194,1097,Transportation Services,9,12356.00,5,116764.20
+195,1098,Cloud Hosting Services,4,11697.00,12,52402.56
+196,1098,Office Stationery,4,5007.00,5,21029.40
+197,1099,Consulting Services,2,17135.00,18,40438.60
+198,1099,Printing and Packaging,1,22190.00,12,24852.80
+199,1100,Software Development Services,7,5554.00,5,40821.90
+200,1100,Networking Equipment,10,5924.00,18,69903.20
+201,1101,Cloud Hosting Services,6,22663.00,18,160454.04
+202,1101,Networking Equipment,8,20507.00,12,183742.72
+203,1102,Cloud Hosting Services,4,10640.00,12,47667.20
+204,1102,Networking Equipment,6,22726.00,18,160900.08
+205,1103,Consulting Services,5,13013.00,18,76776.70
+206,1103,Printing and Packaging,7,5810.00,5,42703.50
+207,1104,Networking Equipment,5,2209.00,18,13033.10
+208,1104,Consulting Services,6,18671.00,5,117627.30
+209,1105,Networking Equipment,2,5753.00,12,12886.72
+210,1105,Office Stationery,9,5328.00,12,53706.24
+211,1106,Office Furniture,8,11955.00,5,100422.00
+212,1106,Transportation Services,1,13491.00,18,15919.38
+213,1107,Laptop and Computer Equipment,2,12785.00,5,26848.50
+214,1107,Transportation Services,6,3746.00,18,26521.68
+215,1108,Software Development Services,1,9900.00,12,11088.00
+216,1108,Laptop and Computer Equipment,8,15199.00,18,143478.56
+217,1109,Consulting Services,5,7566.00,5,39721.50
+218,1109,Office Stationery,10,17794.00,12,199292.80
+219,1110,Laptop and Computer Equipment,4,10368.00,5,43545.60
+220,1110,Printing and Packaging,4,14256.00,18,67288.32
+221,1111,Consulting Services,2,16878.00,18,39832.08
+222,1111,Printing and Packaging,1,21207.00,18,25024.26
+223,1112,Laptop and Computer Equipment,3,10044.00,12,33747.84
+224,1112,Printing and Packaging,10,12061.00,5,126640.50
+225,1113,Office Stationery,2,17653.00,12,39542.72
+226,1113,Consulting Services,9,18328.00,18,194643.36
+227,1114,Office Furniture,7,15905.00,5,116901.75
+228,1114,Laptop and Computer Equipment,6,8811.00,18,62381.88
+229,1115,Office Stationery,2,11798.00,5,24775.80
+230,1115,Software Development Services,10,24590.00,12,275408.00
+231,1116,Software Development Services,9,11593.00,18,123117.66
+232,1116,Software Development Services,8,23286.00,12,208642.56
+233,1117,Cloud Hosting Services,8,1711.00,12,15330.56
+234,1117,Transportation Services,1,7036.00,5,7387.80
+235,1118,IT Maintenance Services,7,18294.00,12,143424.96
+236,1118,IT Maintenance Services,1,21697.00,5,22781.85
+237,1119,IT Maintenance Services,1,21987.00,12,24625.44
+238,1119,Office Furniture,2,12559.00,12,28132.16
+239,1120,Networking Equipment,7,11609.00,5,85326.15
+240,1120,IT Maintenance Services,8,12537.00,18,118349.28
+241,1121,Printing and Packaging,7,3086.00,12,24194.24
+242,1121,Transportation Services,3,18374.00,12,61736.64
+243,1122,IT Maintenance Services,6,22157.00,12,148895.04
+244,1122,Office Furniture,8,20246.00,18,191122.24
+245,1123,Laptop and Computer Equipment,8,12019.00,12,107690.24
+246,1123,IT Maintenance Services,6,20647.00,12,138747.84
+247,1124,Office Furniture,1,2958.00,18,3490.44
+248,1124,Software Development Services,6,17312.00,18,122568.96
+249,1125,Laptop and Computer Equipment,10,22719.00,12,254452.80
+250,1125,Transportation Services,3,2703.00,5,8514.45
+251,1126,Software Development Services,10,1561.00,18,18419.80
+252,1126,Networking Equipment,8,12655.00,12,113388.80
+253,1127,Transportation Services,10,5011.00,18,59129.80
+254,1127,IT Maintenance Services,7,10801.00,18,89216.26
+255,1128,Software Development Services,2,1349.00,18,3183.64
+256,1128,Consulting Services,8,17465.00,12,156486.40
+257,1129,Cloud Hosting Services,5,23569.00,12,131986.40
+258,1129,Networking Equipment,10,9857.00,18,116312.60
+259,1130,Software Development Services,3,2926.00,12,9831.36
+260,1130,Transportation Services,8,3376.00,18,31869.44
+261,1131,IT Maintenance Services,2,18522.00,18,43711.92
+262,1131,Software Development Services,5,5661.00,18,33399.90
+263,1132,Software Development Services,4,4476.00,5,18799.20
+264,1132,Transportation Services,4,16688.00,5,70089.60
+265,1133,Software Development Services,6,15815.00,18,111970.20
+266,1133,IT Maintenance Services,10,3325.00,5,34912.50
+267,1134,Office Furniture,8,17725.00,12,158816.00
+268,1134,Transportation Services,10,2916.00,5,30618.00
+269,1135,Consulting Services,8,15764.00,18,148812.16
+270,1135,Printing and Packaging,6,4705.00,18,33311.40
+271,1136,Laptop and Computer Equipment,3,14676.00,18,51953.04
+272,1136,IT Maintenance Services,2,17477.00,5,36701.70
+273,1137,Transportation Services,6,23743.00,5,149580.90
+274,1137,IT Maintenance Services,9,9807.00,5,92676.15
+275,1138,IT Maintenance Services,9,9493.00,5,89708.85
+276,1138,Consulting Services,10,17981.00,5,188800.50
+277,1139,Software Development Services,10,19526.00,5,205023.00
+278,1139,Transportation Services,10,24113.00,18,284533.40
+279,1140,Printing and Packaging,1,3161.00,5,3319.05
+280,1140,Printing and Packaging,5,21836.00,5,114639.00
+281,1141,Consulting Services,1,16819.00,18,19846.42
+282,1141,Networking Equipment,5,21534.00,12,120590.40
+283,1142,Office Stationery,7,10246.00,12,80328.64
+284,1142,Office Furniture,1,5679.00,12,6360.48
+285,1143,Software Development Services,4,11647.00,18,54973.84
+286,1143,Transportation Services,6,24039.00,12,161542.08
+287,1144,Office Stationery,6,17374.00,18,123007.92
+288,1144,Office Stationery,6,8421.00,12,56589.12
+289,1145,Laptop and Computer Equipment,4,5116.00,5,21487.20
+290,1145,Office Furniture,5,13087.00,18,77213.30
+291,1146,Transportation Services,3,11229.00,18,39750.66
+292,1146,Consulting Services,4,5721.00,12,25630.08
+293,1147,Office Stationery,5,16797.00,5,88184.25
+294,1147,Cloud Hosting Services,7,17062.00,12,133766.08
+295,1148,IT Maintenance Services,6,2094.00,5,13192.20
+296,1148,Networking Equipment,8,20079.00,18,189545.76
+297,1149,Software Development Services,1,4022.00,12,4504.64
+298,1149,Office Furniture,5,24338.00,12,136292.80
+299,1150,Consulting Services,7,2176.00,18,17973.76
+300,1150,IT Maintenance Services,4,12379.00,18,58428.88
+301,1151,IT Maintenance Services,9,15257.00,18,162029.34
+302,1151,Office Stationery,10,22795.00,18,268981.00
+303,1152,Consulting Services,7,12728.00,12,99787.52
+304,1152,Printing and Packaging,6,5227.00,5,32930.10
+305,1153,Laptop and Computer Equipment,9,1819.00,5,17189.55
+306,1153,Networking Equipment,3,23882.00,12,80243.52
+307,1154,Software Development Services,3,20365.00,18,72092.10
+308,1154,Software Development Services,6,20589.00,12,138358.08
+309,1155,Consulting Services,5,19955.00,12,111748.00
+310,1155,Printing and Packaging,9,17943.00,12,180865.44
+311,1156,Office Stationery,1,12570.00,12,14078.40
+312,1156,Laptop and Computer Equipment,7,19626.00,12,153867.84
+313,1157,Printing and Packaging,5,21982.00,18,129693.80
+314,1157,Printing and Packaging,4,24138.00,5,101379.60
+315,1158,Printing and Packaging,9,21111.00,18,224198.82
+316,1158,Cloud Hosting Services,7,5342.00,18,44124.92
+317,1159,Networking Equipment,2,6751.00,5,14177.10
+318,1159,Office Furniture,6,14222.00,5,89598.60
+319,1160,Networking Equipment,7,16943.00,18,139949.18
+320,1160,Consulting Services,1,23626.00,5,24807.30
+321,1161,Consulting Services,6,22199.00,12,149177.28
+322,1161,Networking Equipment,7,10781.00,5,79240.35
+323,1162,IT Maintenance Services,9,12109.00,18,128597.58
+324,1162,Cloud Hosting Services,10,16365.00,5,171832.50
+325,1163,IT Maintenance Services,5,7868.00,12,44060.80
+326,1163,Networking Equipment,4,23117.00,18,109112.24
+327,1164,IT Maintenance Services,6,18866.00,18,133571.28
+328,1164,Consulting Services,5,4493.00,18,26508.70
+329,1165,IT Maintenance Services,7,11809.00,5,86796.15
+330,1165,Office Stationery,1,9925.00,18,11711.50
+331,1166,Networking Equipment,8,21994.00,12,197066.24
+332,1166,IT Maintenance Services,4,7121.00,18,33611.12
+333,1167,Printing and Packaging,5,4998.00,5,26239.50
+334,1167,Laptop and Computer Equipment,10,8340.00,5,87570.00
+335,1168,Cloud Hosting Services,9,7894.00,18,83834.28
+336,1168,Transportation Services,1,3783.00,12,4236.96
+337,1169,Laptop and Computer Equipment,2,22821.00,5,47924.10
+338,1169,Networking Equipment,9,5675.00,12,57204.00
+339,1170,IT Maintenance Services,4,9912.00,12,44405.76
+340,1170,Printing and Packaging,1,3431.00,18,4048.58
+341,1171,Software Development Services,1,6236.00,12,6984.32
+342,1171,Software Development Services,1,13508.00,12,15128.96
+343,1172,IT Maintenance Services,5,1727.00,5,9066.75
+344,1172,Transportation Services,10,20251.00,5,212635.50
+345,1173,Software Development Services,9,17680.00,12,178214.40
+346,1173,Cloud Hosting Services,9,15836.00,12,159626.88
+347,1174,IT Maintenance Services,3,24457.00,12,82175.52
+348,1174,Transportation Services,3,961.00,18,3401.94
+349,1175,Office Furniture,4,6250.00,18,29500.00
+350,1175,Office Stationery,7,17384.00,12,136290.56
+351,1176,Networking Equipment,2,6554.00,5,13763.40
+352,1176,IT Maintenance Services,6,8628.00,5,54356.40
+353,1177,IT Maintenance Services,8,9248.00,12,82862.08
+354,1177,Laptop and Computer Equipment,10,24187.00,18,285406.60
+355,1178,Laptop and Computer Equipment,6,23200.00,5,146160.00
+356,1178,Software Development Services,2,15750.00,12,35280.00
+357,1179,Office Stationery,9,23554.00,12,237424.32
+358,1179,Cloud Hosting Services,5,12543.00,18,74003.70
+359,1180,Networking Equipment,3,16169.00,5,50932.35
+360,1180,Consulting Services,10,12742.00,12,142710.40
+361,1181,Cloud Hosting Services,9,22261.00,5,210366.45
+362,1181,Networking Equipment,10,3182.00,18,37547.60
+363,1182,Office Stationery,6,3059.00,18,21657.72
+364,1182,Cloud Hosting Services,1,18445.00,18,21765.10
+365,1183,Consulting Services,3,5891.00,12,19793.76
+366,1183,Cloud Hosting Services,8,4308.00,18,40667.52
+367,1184,Networking Equipment,8,3479.00,18,32841.76
+368,1184,Consulting Services,1,15358.00,5,16125.90
+369,1185,Networking Equipment,10,2391.00,18,28213.80
+370,1185,Office Furniture,5,24200.00,5,127050.00
+371,1186,Printing and Packaging,1,24938.00,5,26184.90
+372,1186,Transportation Services,2,1984.00,12,4444.16
+373,1187,Networking Equipment,9,2474.00,5,23379.30
+374,1187,Software Development Services,1,9907.00,12,11095.84
+375,1188,Networking Equipment,7,12770.00,12,100116.80
+376,1188,Consulting Services,7,12809.00,5,94146.15
+377,1189,Consulting Services,6,4387.00,5,27638.10
+378,1189,Cloud Hosting Services,7,17829.00,5,131043.15
+379,1190,Consulting Services,1,10276.00,12,11509.12
+380,1190,Cloud Hosting Services,7,17930.00,12,140571.20
+381,1191,Cloud Hosting Services,6,5583.00,12,37517.76
+382,1191,Office Furniture,2,1555.00,18,3669.80
+383,1192,Office Stationery,1,8386.00,5,8805.30
+384,1192,Networking Equipment,2,19962.00,5,41920.20
+385,1193,Laptop and Computer Equipment,1,8519.00,18,10052.42
+386,1193,Consulting Services,7,14883.00,5,109390.05
+387,1194,IT Maintenance Services,1,5091.00,18,6007.38
+388,1194,Transportation Services,4,24470.00,18,115498.40
+389,1195,Software Development Services,6,8262.00,12,55520.64
+390,1195,IT Maintenance Services,9,7743.00,12,78049.44
+391,1196,Software Development Services,9,19887.00,18,211199.94
+392,1196,Laptop and Computer Equipment,7,18714.00,12,146717.76
+393,1197,Office Furniture,7,17685.00,12,138650.40
+394,1197,Office Furniture,7,5389.00,12,42249.76
+395,1198,Cloud Hosting Services,9,16016.00,5,151351.20
+396,1198,Networking Equipment,5,23685.00,5,124346.25
+397,1199,Consulting Services,7,14148.00,18,116862.48
+398,1199,IT Maintenance Services,3,13227.00,5,41665.05
+399,1200,Office Stationery,2,15238.00,12,34133.12
+400,1200,Laptop and Computer Equipment,9,24243.00,5,229096.35

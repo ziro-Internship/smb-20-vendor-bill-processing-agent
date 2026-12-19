@@ -1,0 +1,75 @@
+vendor_id,vendor_name,email,phone,tax_id,address,created_at
+101,Bakshi Enterprises Private Limited,vendor101@example.com,9332181960,270IFD0TVBDI1ZB,"H.No. 338, Bala, Bengaluru, India",2026-02-27 22:01:06
+102,Saini Steels,vendor102@example.com,9379402654,29ZZPQK51FPK1ZN,"511, Chatterjee Marg, Kochi, India",2025-09-23 19:30:46
+103,Lalla Constructions,vendor103@example.com,9078161849,27DD4V30T9NT1ZX,"31/03
+Buch Road, Delhi, India",2026-10-14 07:55:48
+104,Chaudhuri Chemicals,vendor104@example.com,9647525534,29ZBIKCIDKWN1ZX,"28/32, Raghavan Chowk, Jaipur, India",2025-07-16 15:50:39
+105,Nair Chemicals,vendor105@example.com,9030564139,29YZYCWTIQJ71Z9,"767
+Lanka Street, Delhi, India",2025-04-06 10:33:00
+106,Yohannan Chemicals Private Limited,vendor106@example.com,9969653287,3641IBLJH75L1Z5,"H.No. 122, Bhatt Marg, Pune, India",2025-10-13 20:14:05
+107,Sidhu Agencies,vendor107@example.com,9848018451,33FF0T0PVN9E1Z5,"27
+Lall Nagar, Vijayawada, India",2026-01-11 19:15:13
+108,Tripathi Textiles Pvt. Ltd.,vendor108@example.com,9489325288,274FFYVNVQJT1ZA,"57/01, Mohanty Path, Bengaluru, India",2025-06-22 23:22:00
+109,Khosla & Sons,vendor109@example.com,9911718227,0711MKFAZZ811Z6,"H.No. 89, Kakar Marg, Bengaluru, India",2026-12-10 11:51:17
+110,Muni Steels,vendor110@example.com,9657871331,364SHNF877VR1ZH,"H.No. 983
+Kannan, Bengaluru, India",2024-12-24 13:41:57
+111,Bhargava Industries,vendor111@example.com,9310518347,36IIUC039TEX1Z9,"29/97, Solanki Ganj, Delhi, India",2026-09-07 04:29:14
+112,Gupta Logistics,vendor112@example.com,9116566701,36SV871YZOYN1Z7,"51, Handa Ganj, Chennai, India",2025-05-15 17:24:11
+113,Dey Foods,vendor113@example.com,9624731781,27ICATVAZCCB1ZV,"80/132, Sunder Marg, Visakhapatnam, India",2025-12-27 20:49:24
+114,Rattan Steels Pvt. Ltd.,vendor114@example.com,9260647468,07IYHE7UR23G1ZG,"343
+Bhat Nagar, Bengaluru, India",2026-07-22 22:55:38
+115,Bhandari Infotech,vendor115@example.com,9097882081,36PQ0Y9DOM5I1ZM,"H.No. 913, Dar Marg, Vijayawada, India",2026-11-10 11:48:38
+116,Baral Chemicals Pvt. Ltd.,vendor116@example.com,9699854353,33FGQ5C34DXT1ZA,"24
+Mutti Chowk, Kochi, India",2026-12-10 13:48:32
+117,Andra Industries,vendor117@example.com,9799118384,29FRHOCN9J2Q1Z1,"H.No. 13, Mane Path, Bengaluru, India",2025-04-20 12:15:58
+118,Mittal Foods,vendor118@example.com,9980841241,33FK8UT0CVS41ZK,"82/449, Oza Ganj, Kochi, India",2025-05-26 02:58:52
+119,Tiwari Pharmaceuticals,vendor119@example.com,9740164005,07CGVYIE6IVW1Z0,"42/786, Andra Circle, Hyderabad, India",2025-03-15 21:07:57
+120,Dixit Industries,vendor120@example.com,9805982620,07S7HZIOYKL11ZE,"H.No. 05
+Krish Ganj, Jaipur, India",2026-05-21 00:11:31
+121,Pandya Enterprises,vendor121@example.com,9869232260,33WUDTSEMCIK1Z2,"56/342, Raja Zila, Hyderabad, India",2026-10-27 10:01:10
+122,Singhal & Kapadia Private Limited,vendor122@example.com,9754330365,36W9XA3KX7EE1ZG,"H.No. 458
+Yadav Marg, Kochi, India",2025-09-02 04:43:59
+123,D’Alia Private Limited,vendor123@example.com,9294019655,29JVZHWJR64D1Z1,"81/69
+Kumar Ganj, Kochi, India",2025-01-22 11:04:37
+124,Agarwal Logistics Private Limited,vendor124@example.com,9561595148,27A1WJ0TPAC51ZJ,"65/648
+Handa Street, Mumbai, India",2025-11-10 13:20:23
+125,Ghosh Agencies,vendor125@example.com,9994680443,274UFEL6246H1ZP,"95/77
+Kala Chowk, Kochi, India",2026-01-20 00:37:34
+126,Gara Exports,vendor126@example.com,9148951343,3625OWF759351ZB,"003, Bora Chowk, Bengaluru, India",2025-12-07 17:13:29
+127,Hayer Logistics,vendor127@example.com,9676320163,362OY0IFZNBQ1ZM,"87/083, Shan Zila, Chennai, India",2025-04-01 13:16:23
+128,Wali Foods Ltd.,vendor128@example.com,9798687277,36K2IAGL58KX1ZZ,"487
+Maharaj Ganj, Visakhapatnam, India",2025-11-25 15:28:18
+129,Mangal Industries,vendor129@example.com,9345581223,367E8G8JDP0L1Z6,"23/166
+Shukla Path, Kochi, India",2025-11-06 22:14:44
+130,Jhaveri & Sons,vendor130@example.com,9669096705,336GBPS3Y70H1Z1,"68
+Kannan Circle, Bengaluru, India",2026-01-02 04:54:33
+131,Mahajan Chemicals,vendor131@example.com,9670656272,36WXE6SYLZTG1ZY,"99, Chacko Nagar, Bengaluru, India",2026-05-02 05:22:26
+132,Deshmukh Logistics LLP,vendor132@example.com,9204653755,07UO4KH2VLPY1Z6,"H.No. 64
+Singhal Zila, Chennai, India",2025-01-03 00:58:58
+133,Palla & Sons,vendor133@example.com,9310033092,29XKXWD8IL3F1ZC,"719, Shroff Ganj, Visakhapatnam, India",2026-06-15 06:37:27
+134,Pillay Pharmaceuticals,vendor134@example.com,9299124190,33W1Q5UZNOFY1ZG,"66/31
+Kibe, Pune, India",2025-03-08 03:13:48
+135,Dara Motors Pvt. Ltd.,vendor135@example.com,9586518506,29G8SBI4Q2Y91ZU,"H.No. 657
+Saran Street, Vijayawada, India",2025-05-04 19:04:59
+136,Yohannan Pharmaceuticals LLP,vendor136@example.com,9769453147,0736P6QF5Q141ZR,"99, Nayar Marg, Visakhapatnam, India",2025-01-10 06:39:32
+137,Nair Exports Pvt. Ltd.,vendor137@example.com,9735454948,33WJCKJLTEIY1ZN,"31/36, Khosla Chowk, Kochi, India",2026-06-08 09:32:36
+138,Swaminathan Exports,vendor138@example.com,9701436349,33OTOHP6VZ411ZY,"88
+Sandal Path, Bengaluru, India",2026-07-21 08:53:47
+139,Pandey Infotech LLP,vendor139@example.com,9444313518,277KO64T026R1ZR,"374, Vohra, Visakhapatnam, India",2026-03-27 12:38:16
+140,Chaudhry Motors,vendor140@example.com,9343524082,33BMYOFQEWAO1ZB,"H.No. 084
+Swaminathan Street, Vijayawada, India",2025-03-08 16:01:28
+141,Mane LLP,vendor141@example.com,9775204711,33EQBNHL1N131ZQ,"19
+Doshi Nagar, Bengaluru, India",2025-04-13 20:53:48
+142,Chada Motors Private Limited,vendor142@example.com,9186999386,33AT9MX2X18H1ZB,"49
+Mody Marg, Bengaluru, India",2026-03-05 15:40:25
+143,Chaudhary & Sons,vendor143@example.com,9334123281,29IRE8QJNV8Z1ZK,"H.No. 679, Manne Chowk, Jaipur, India",2025-01-13 08:06:11
+144,Mani Chemicals,vendor144@example.com,9471349361,27U7U6N7HV3I1ZT,"24/210, Mohanty Street, Mumbai, India",2026-03-26 04:04:37
+145,Sarna Motors,vendor145@example.com,9174648877,272UBTXCXAPR1Z1,"06/59, Bal Road, Jaipur, India",2025-02-27 22:06:31
+146,Bail Chemicals,vendor146@example.com,9490278742,33ZP08J3TRP01ZR,"71/756
+Nagi Path, Delhi, India",2026-05-23 11:50:46
+147,Dyal Enterprises,vendor147@example.com,9567468071,293D5IQVNB4G1ZN,"H.No. 51
+Varkey Marg, Delhi, India",2026-09-20 17:24:35
+148,Shere Limited,vendor148@example.com,9038597703,36M5ZJA8DZR11Z4,"24/77
+Balakrishnan Zila, Delhi, India",2026-04-22 08:07:07
+149,Dutt Chemicals Private Limited,vendor149@example.com,9808613171,332DHYLURTP01ZV,"48, Sagar Road, Visakhapatnam, India",2026-09-28 08:02:03
+150,Sodhi Exports,vendor150@example.com,9378263982,33JJEGET1GHR1Z7,"H.No. 65, Loke Circle, Delhi, India",2026-09-17 07:48:11
