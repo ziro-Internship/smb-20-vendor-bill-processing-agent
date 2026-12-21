@@ -2,11 +2,17 @@ import json
 
 from app.tools.example_tool import lookup_record, send_message
 from app.tools.database_tool import database_lookup, search_records
+from app.tools.messaging_tool import prepare_vendor_message
+from app.tools.payment_tool import check_payment_status, prepare_payment_review
+from app.tools.calendar_tool import get_invoice_reminders, prepare_invoice_reminder
+from app.tools.document_tool import find_invoice_document
 
+
+# Existing Day 6 tests
 
 def test_lookup_finds_by_city():
     hits = json.loads(lookup_record.invoke({"query": "Hyderabad"}))
-    assert hits, "expected at least one record in Hyderabad"
+    assert hits
     assert all(h["city"] == "Hyderabad" for h in hits)
     assert len(hits) <= 5
 
@@ -57,3 +63,76 @@ def test_search_records_all_datasets():
     hits = json.loads(search_records.invoke({"query": "INR", "dataset": "all"}))
     assert hits
     assert len(hits) <= 20
+
+
+# Day 7 messaging tests
+
+def test_prepare_vendor_message():
+    result = json.loads(
+        prepare_vendor_message.invoke({
+            "vendor_name": "ABC Suppliers",
+            "message": "Please confirm your invoice.",
+            "channel": "email",
+        })
+    )
+    assert result["status"] == "prepared"
+    assert result["sent"] is False
+
+
+def test_prepare_vendor_message_invalid_channel():
+    result = json.loads(
+        prepare_vendor_message.invoke({
+            "vendor_name": "ABC Suppliers",
+            "message": "Invoice reminder",
+            "channel": "unknown",
+        })
+    )
+    assert result["status"] == "error"
+
+
+# Day 7 payment tests
+
+def test_check_payment_status_invalid_id():
+    assert check_payment_status.invoke(
+        {"payment_id": "INVALID_PAYMENT_ID"}
+    ) == "[]"
+
+
+def test_prepare_payment_review():
+    result = json.loads(
+        prepare_payment_review.invoke({"invoice_id": "1001"})
+    )
+    assert result["status"] == "review_prepared"
+    assert result["payment_executed"] is False
+
+
+# Day 7 calendar tests
+
+def test_get_invoice_reminders():
+    result = json.loads(get_invoice_reminders.invoke({}))
+    assert isinstance(result, list)
+
+
+def test_prepare_invoice_reminder():
+    result = json.loads(
+        prepare_invoice_reminder.invoke({"invoice_id": "1001"})
+    )
+    assert result["status"] == "reminder_prepared"
+    assert result["calendar_event_created"] is False
+
+
+# Day 7 document tests
+
+def test_find_invoice_document():
+    result = json.loads(
+        find_invoice_document.invoke({"invoice_id": "1001"})
+    )
+    assert result["status"] == "found"
+    assert result["invoice_id"] == "1001"
+
+
+def test_find_invoice_document_invalid_id():
+    result = json.loads(
+        find_invoice_document.invoke({"invoice_id": "INVALID_INVOICE"})
+    )
+    assert result["status"] == "not_found"
