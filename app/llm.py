@@ -1,44 +1,136 @@
-"""Picks the language model (Day 8).
 
-With LLM_MODEL set (see .env.example) the real model is used. Without it, OfflineLLM runs:
-a tiny rule-based stand-in so the graph, tests and evals work with no API key.
-"""
+"""Language model configuration and structured-output support."""
+
 import os
 import re
 import uuid
 
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    ToolMessage,
+)
+
+from app.schemas import AgentResponse
+
+
+class OfflineStructuredLLM:
+    """Structured-output adapter for offline testing."""
+
+    def __init__(self, llm, schema):
+        self.llm = llm
+        self.schema = schema
+
+    def invoke(self, messages: list[BaseMessage]):
+        response = self.llm.invoke(messages)
+        tool_calls = getattr(response, "tool_calls", [])
+
+        if tool_calls:
+            tool_name = tool_calls[0]["name"]
+
+            from app.tools import NEEDS_APPROVAL
+
+            requires_approval = tool_name in NEEDS_APPROVAL
+
+            return self.schema(
+                status="needs_approval" if requires_approval else "success",
+                message=f"Tool call requested: {tool_name}",
+                tool_used=tool_name,
+                requires_approval=requires_approval,
+            )
+
+        return self.schema(
+            status="success",
+            message=str(response.content),
+            tool_used=None,
+            requires_approval=False,
+        )
 
 
 class OfflineLLM:
-    """Rule-based stand-in for an LLM. Good enough to test the wiring, not to ship."""
+    """Rule-based stand-in for testing without an API key."""
 
-    def bind_tools(self, _tools):
+    def bind_tools(self, tools):
+        self.tools = {tool.name: tool for tool in tools}
         return self
+
+    def with_structured_output(self, schema):
+        return OfflineStructuredLLM(self, schema)
 
     def invoke(self, messages: list[BaseMessage]) -> AIMessage:
         last = messages[-1]
+
         if isinstance(last, ToolMessage):
-            return AIMessage(content=f"Here is what I found: {last.content}")
+            return AIMessage(
+                content=f"Here is what I found: {last.content}"
+            )
+
         text = last.content if isinstance(last, HumanMessage) else ""
         text = text if isinstance(text, str) else str(text)
-        found = re.search(r"(?:find|look ?up|search)\s+(.+)", text, re.I)
+
+        found = re.search(
+            r"(?:find|look ?up|search)\s+(.+)",
+            text,
+            re.I,
+        )
+
         if found:
-            return _call("lookup_record", {"query": found.group(1).strip(" .?!")})
-        sent = re.search(r"(?:send|message)\s+(\w+)\s*[:,-]\s*(.+)", text, re.I)
+            return _call(
+                "lookup_record",
+                {"query": found.group(1).strip(" .?!")},
+            )
+
+        sent = re.search(
+            r"(?:send|message)\s+(\w+)\s*[:,-]\s*(.+)",
+            text,
+            re.I,
+        )
+
         if sent:
-            return _call("send_message", {"to": sent.group(1), "text": sent.group(2).strip()})
-        return AIMessage(content="I can look up records ('find <name or city>') or send a message ('send <name>: <text>').")
+            return _call(
+                "send_message",
+                {
+                    "to": sent.group(1),
+                    "text": sent.group(2).strip(),
+                },
+            )
+
+        return AIMessage(
+            content=(
+                "I can look up records ('find <name or city>') "
+                "or send a message ('send <name>: <text>')."
+            )
+        )
 
 
 def _call(name: str, args: dict) -> AIMessage:
-    return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": f"call_{uuid.uuid4().hex[:8]}"}])
+    return AIMessage(
+        content="",
+        tool_calls=[
+            {
+                "name": name,
+                "args": args,
+                "id": f"call_{uuid.uuid4().hex[:8]}",
+            }
+        ],
+    )
 
 
 def get_llm():
+    """Return the configured real or offline language model."""
+
     model = os.getenv("LLM_MODEL", "").strip()
+
     if not model:
         return OfflineLLM()
+
     from langchain.chat_models import init_chat_model
 
     return init_chat_model(model, temperature=0)
+
+
+def get_structured_llm():
+    """Return an LLM configured for AgentResponse structured output."""
+
+    return get_llm().with_structured_output(AgentResponse)
