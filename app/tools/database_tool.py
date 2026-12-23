@@ -2,6 +2,7 @@
 
 import csv
 import json
+import re
 from pathlib import Path
 
 from langchain_core.tools import tool
@@ -15,6 +16,55 @@ DATASETS = {
     "line_items": "invoice_line_items.csv",
     "processing_logs": "processing_logs.csv",
 }
+
+DATASET_ALIASES = {
+    "vendor": "vendors",
+    "supplier": "vendors",
+    "invoice": "invoices",
+    "bill": "invoices",
+    "payment": "payments",
+    "paid": "payments",
+    "transaction": "payments",
+    "line_item": "line_items",
+    "line_items": "line_items",
+    "invoice_line_items": "line_items",
+    "item": "line_items",
+    "processing_log": "processing_logs",
+    "log": "processing_logs",
+}
+
+DATASET_TERMS = {
+    "vendors": {"vendor", "vendors", "supplier", "suppliers"},
+    "invoices": {"invoice", "invoices", "bill", "bills"},
+    "payments": {
+        "payment", "payments", "paid", "transaction", "transactions",
+    },
+    "line_items": {"line", "item", "items"},
+    "processing_logs": {"processing", "log", "logs"},
+}
+
+STOP_WORDS = {
+    "a", "an", "and", "are", "about", "can", "could", "do", "does",
+    "for", "from", "give", "i", "in", "is", "it", "me", "of", "on",
+    "please", "show", "tell", "the", "this", "to", "was", "what",
+    "when", "where", "which", "who", "with",
+}
+
+TOKEN_PATTERN = re.compile(r"[a-z0-9]+")
+
+
+def _canonical_dataset(dataset: str) -> str:
+    normalized = dataset.strip().lower().replace("-", "_").replace(" ", "_")
+    if normalized in DATASETS or normalized == "all":
+        return normalized
+    return DATASET_ALIASES.get(normalized, normalized)
+
+
+def _query_terms(text: str) -> list[str]:
+    return [
+        token for token in TOKEN_PATTERN.findall(text.lower())
+        if token not in STOP_WORDS
+    ]
 
 
 def _load_records(dataset: str) -> list[dict]:
@@ -36,7 +86,7 @@ def _load_records(dataset: str) -> list[dict]:
 @tool
 def database_lookup(dataset: str, record_id: str) -> str:
     """Find a vendor, invoice, payment, line item or processing log by its ID."""
-    dataset = dataset.strip().lower()
+    dataset = _canonical_dataset(dataset)
     record_id = record_id.strip()
 
     if not record_id or dataset not in DATASETS:
@@ -64,34 +114,59 @@ def database_lookup(dataset: str, record_id: str) -> str:
 
 @tool
 def search_records(query: str, dataset: str = "all") -> str:
-    """Search records by text across all datasets or one selected dataset."""
-    query = query.strip().lower()
+    """Find relevant records in the structured CSV datasets.
+
+    Search invoice, vendor, payment, line-item and processing-log records using
+    natural-language terms, names, locations, dates, amounts or record IDs.
+    Returns matching source records as JSON; it does not search PDF or DOCX
+    document contents.
+    """
+    query = query.strip()
 
     if not query:
         return "[]"
 
-    selected = (
-        DATASETS
-        if dataset.strip().lower() == "all"
-        else {dataset.strip().lower(): DATASETS.get(dataset.strip().lower())}
-    )
+    terms = set(_query_terms(query))
+    if not terms:
+        return "[]"
 
-    results = []
+    selected_dataset = _canonical_dataset(dataset)
+    if selected_dataset == "all":
+        selected = DATASETS
+    elif selected_dataset in DATASETS:
+        selected = {selected_dataset: DATASETS[selected_dataset]}
+    else:
+        return "[]"
+
+    phrase = " ".join(_query_terms(query))
+    ranked_results = []
 
     for name, filename in selected.items():
         if not filename:
             continue
 
         for record in _load_records(name):
-            searchable_text = " ".join(str(value) for value in record.values())
+            value_text = " ".join(str(value) for value in record.values())
+            value_terms = set(_query_terms(value_text))
+            field_terms = set(_query_terms(" ".join(record.keys())))
 
-            if query in searchable_text.lower():
-                results.append({
+            score = (
+                3 * len(terms & value_terms)
+                + 0.5 * len(terms & field_terms)
+                + 3 * len(terms & DATASET_TERMS[name])
+            )
+            normalized_values = " ".join(_query_terms(value_text))
+            if phrase and phrase in normalized_values:
+                score += 5
+
+            if score:
+                ranked_results.append((score, {
                     "dataset": name,
                     "record": record,
-                })
+                }))
 
-            if len(results) >= 20:
-                return json.dumps(results, ensure_ascii=False)
-
-    return json.dumps(results, ensure_ascii=False)
+    ranked_results.sort(key=lambda result: result[0], reverse=True)
+    return json.dumps(
+        [result for _, result in ranked_results[:20]],
+        ensure_ascii=False,
+    )

@@ -14,6 +14,13 @@ from langchain_core.messages import (
 
 from app.schemas import AgentResponse
 
+DATA_QUERY_PATTERN = re.compile(
+    r"\b(?:invoice|invoices|bill|bills|vendor|vendors|supplier|suppliers|"
+    r"payment|payments|paid|transaction|transactions|line item|line items|"
+    r"processing log|processing logs)\b",
+    re.I,
+)
+
 
 class OfflineStructuredLLM:
     """Structured-output adapter for offline testing."""
@@ -69,18 +76,6 @@ class OfflineLLM:
         text = last.content if isinstance(last, HumanMessage) else ""
         text = text if isinstance(text, str) else str(text)
 
-        found = re.search(
-            r"(?:find|look ?up|search)\s+(.+)",
-            text,
-            re.I,
-        )
-
-        if found:
-            return _call(
-                "lookup_record",
-                {"query": found.group(1).strip(" .?!")},
-            )
-
         sent = re.search(
             r"(?:send|message)\s+(\w+)\s*[:,-]\s*(.+)",
             text,
@@ -94,6 +89,24 @@ class OfflineLLM:
                     "to": sent.group(1),
                     "text": sent.group(2).strip(),
                 },
+            )
+
+        if DATA_QUERY_PATTERN.search(text):
+            return _call(
+                "search_records",
+                {"query": text.strip()},
+            )
+
+        found = re.search(
+            r"(?:find|look ?up|search)\s+(.+)",
+            text,
+            re.I,
+        )
+
+        if found:
+            return _call(
+                "lookup_record",
+                {"query": found.group(1).strip(" .?!")},
             )
 
         return AIMessage(

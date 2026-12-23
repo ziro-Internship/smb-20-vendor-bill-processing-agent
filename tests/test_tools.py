@@ -65,6 +65,39 @@ def test_search_records_all_datasets():
     assert len(hits) <= 20
 
 
+def test_search_records_finds_invoice_by_natural_language_question():
+    hits = json.loads(search_records.invoke({
+        "query": "What is the total amount for invoice 1001?",
+    }))
+
+    invoice = next(
+        item["record"] for item in hits
+        if item["dataset"] == "invoices"
+    )
+    assert invoice["invoice_id"] == "1001"
+    assert invoice["total_amount"] == "58233.28"
+
+
+def test_search_records_finds_vendor_and_payment_information():
+    vendor_hits = json.loads(search_records.invoke({
+        "query": "vendor 139",
+    }))
+    payment_hits = json.loads(search_records.invoke({
+        "query": "What is the payment status for invoice 1001?",
+    }))
+
+    assert any(
+        item["dataset"] == "vendors"
+        and item["record"]["vendor_id"] == "139"
+        for item in vendor_hits
+    )
+    assert any(
+        item["dataset"] == "payments"
+        and item["record"]["payment_id"] == "501"
+        for item in payment_hits
+    )
+
+
 # Day 7 messaging tests
 
 def test_prepare_vendor_message():
