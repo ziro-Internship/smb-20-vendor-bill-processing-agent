@@ -1,6 +1,8 @@
 """Calendar and invoice due-date reminder tools."""
 
 import json
+import re
+from typing import Any
 from datetime import date
 
 from langchain_core.tools import tool
@@ -41,16 +43,19 @@ def get_invoice_reminders() -> str:
 
 
 @tool
-def prepare_invoice_reminder(invoice_id: str) -> str:
+def prepare_invoice_reminder(invoice_id: Any) -> str:
     """Prepare a calendar reminder for an invoice without creating an event."""
 
+    if not isinstance(invoice_id, str):
+        return json.dumps({"status": "error", "code": "invalid_input", "message": "Invoice ID must be text."})
     invoice_id = invoice_id.strip()
-
     if not invoice_id:
         return json.dumps({
             "status": "error",
-            "message": "Invoice ID is required.",
+            "code": "invalid_input", "message": "Invoice ID is required.",
         })
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", invoice_id):
+        return json.dumps({"status": "error", "code": "invalid_input", "message": "Invoice ID is malformed or too long."})
 
     invoices = _load_records("invoices")
 

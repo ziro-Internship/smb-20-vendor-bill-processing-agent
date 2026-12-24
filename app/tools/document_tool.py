@@ -1,22 +1,27 @@
 """Invoice document lookup tools."""
 
 import json
+import re
+from typing import Any
 
 from langchain_core.tools import tool
 from app.tools.database_tool import _load_records
 
 
 @tool
-def find_invoice_document(invoice_id: str) -> str:
+def find_invoice_document(invoice_id: Any) -> str:
     """Find the document reference associated with an invoice ID."""
 
+    if not isinstance(invoice_id, str):
+        return json.dumps({"status": "error", "code": "invalid_input", "message": "Invoice ID must be text."})
     invoice_id = invoice_id.strip()
-
     if not invoice_id:
         return json.dumps({
             "status": "error",
-            "message": "Invoice ID is required.",
+            "code": "invalid_input", "message": "Invoice ID is required.",
         })
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", invoice_id):
+        return json.dumps({"status": "error", "code": "invalid_input", "message": "Invoice ID is malformed or too long."})
 
     invoices = _load_records("invoices")
 

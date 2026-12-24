@@ -25,6 +25,18 @@ def test_send_message_is_demo_only():
     assert "(demo)" in send_message.invoke({"to": "Ravi", "text": "hello"})
 
 
+def test_send_message_rejects_empty_recipient_or_message():
+    for args in ({"to": " ", "text": "hello"}, {"to": "Ravi", "text": "  "}):
+        result = json.loads(send_message.invoke(args))
+        assert result["status"] == "error"
+        assert result["code"] == "invalid_input"
+
+
+def test_send_message_rejects_invalid_types_and_oversized_values():
+    assert json.loads(send_message.invoke({"to": 22, "text": "hello"}))['code'] == "invalid_input"
+    assert json.loads(send_message.invoke({"to": "Ravi", "text": "x" * 2001}))['code'] == "invalid_input"
+
+
 def test_database_lookup_finds_vendor():
     hits = json.loads(
         database_lookup.invoke({"dataset": "vendors", "record_id": "101"})
@@ -137,6 +149,23 @@ def test_prepare_payment_review():
     )
     assert result["status"] == "review_prepared"
     assert result["payment_executed"] is False
+
+
+def test_payment_tools_reject_malformed_identifiers():
+    for result in (
+        check_payment_status.invoke({"payment_id": "bad id"}),
+        check_payment_status.invoke({"payment_id": 501}),
+        prepare_payment_review.invoke({"invoice_id": ""}),
+        prepare_payment_review.invoke({"invoice_id": "x" * 101}),
+    ):
+        assert json.loads(result)["code"] == "invalid_input"
+
+
+def test_payment_review_is_read_only_and_no_execution_tool_is_registered():
+    from app.tools import TOOLS
+    result = json.loads(prepare_payment_review.invoke({"invoice_id": "1001"}))
+    assert result["payment_executed"] is False
+    assert not any("execute_payment" in tool.name for tool in TOOLS)
 
 
 # Day 7 calendar tests

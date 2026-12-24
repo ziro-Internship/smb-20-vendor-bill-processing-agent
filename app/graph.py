@@ -1,11 +1,4 @@
-"""The agent graph (Days 5, 9-11).
-
-    START -> agent -> (tool call?) -> approval -> tools -> agent -> ... -> END
-
-- agent:    the LLM reads the chat and either answers or asks for a tool.
-- approval: risky tools (NEEDS_APPROVAL) stop here until state["approved"] is True.
-- tools:    runs the tool and gives the result back to the agent.
-"""
+"""Agent graph with exact-call, human-gated execution for sensitive tools."""
 from pathlib import Path
 
 from langchain_core.messages import AIMessage, SystemMessage
@@ -32,14 +25,47 @@ def build_graph(llm=None, checkpointer=None):
         return "approval" if isinstance(last, AIMessage) and last.tool_calls else END
 
     def approval(state: AgentState):
-        calls = state["messages"][-1].tool_calls
-        risky = [c for c in calls if c["name"] in NEEDS_APPROVAL]
-        if risky and not state.get("approved"):
-            return {"pending_action": risky[0]}
-        return {"pending_action": None, "approved": False}
+        last = state["messages"][-1]
+        rejected = set(state.get("rejected_action_ids", []))
+        all_calls = list(last.tool_calls)
+        cancelled = [c for c in all_calls if c.get("id") in rejected]
+        safe_calls = [c for c in all_calls if c.get("name") not in NEEDS_APPROVAL
+                      and c.get("id") not in rejected]
+        calls = [c for c in all_calls if c.get("name") in NEEDS_APPROVAL
+                 and c.get("id") not in rejected]
+        approved_id = state.get("approved_action_id")
+
+        if approved_id:
+            exact = next((c for c in calls if c.get("id") == approved_id), None)
+            if exact is not None:
+                # Only the specifically approved call is visible to ToolNode.
+                narrowed = AIMessage(
+                    id=last.id, content=last.content, additional_kwargs=last.additional_kwargs,
+                    response_metadata=last.response_metadata, tool_calls=[*safe_calls, exact],
+                )
+                return {"messages": [narrowed], "pending_action": None,
+                        "approved_action_id": None, "approved": False, "execute_tools": True}
+
+        if calls:
+            # Do not replace an already pending call with later model output.
+            return {"pending_action": calls[0], "approved_action_id": None,
+                    "approved": False, "execute_tools": False}
+        rewritten = AIMessage(
+            id=last.id, content=last.content, additional_kwargs=last.additional_kwargs,
+            response_metadata=last.response_metadata, tool_calls=safe_calls,
+        )
+        cancelled_messages = [
+            ToolMessage(tool_call_id=call["id"], content="Action was previously rejected and remains cancelled.")
+            for call in cancelled if call.get("id")
+        ]
+        return {"messages": [rewritten, *cancelled_messages], "pending_action": None,
+                "approved_action_id": None, "approved": False,
+                "execute_tools": bool(safe_calls)}
 
     def after_approval(state: AgentState):
-        return END if state.get("pending_action") else "tools"
+        if state.get("pending_action"):
+            return END
+        return "tools" if state.get("execute_tools") else END
 
     g = StateGraph(AgentState)
     g.add_node("agent", agent)
@@ -54,7 +80,7 @@ def build_graph(llm=None, checkpointer=None):
 
 if __name__ == "__main__":
     from dotenv import load_dotenv
-    from langchain_core.messages import HumanMessage
+    from langchain_core.messages import HumanMessage, ToolMessage
 
     load_dotenv()
     graph = build_graph()
@@ -62,13 +88,21 @@ if __name__ == "__main__":
     print("Type a message (Ctrl+C to stop).")
     while True:
         out = graph.invoke({"messages": [HumanMessage(content=input("> "))]}, config)
-        if out.get("pending_action"):
-            print(f"Needs your approval: {out['pending_action']}")
-            if input("Approve? (y/n) ").strip().lower() == "y":
-                graph.update_state(config, {"approved": True}, as_node="agent")
+        action = out.get("pending_action")
+        if action:
+            print(f"Needs your approval: {action}")
+            approve = input("Approve? (y/n) ").strip().lower() == "y"
+            if approve:
+                graph.update_state(config, {"approved_action_id": action["id"]}, as_node="agent")
                 out = graph.invoke(None, config)
             else:
-                graph.update_state(config, {"pending_action": None})
+                graph.update_state(config, {
+                    "pending_action": None,
+                    "rejected_action_ids": [*out.get("rejected_action_ids", []), action["id"]],
+                    "messages": [ToolMessage(
+                        tool_call_id=action["id"], content="Action rejected and cancelled.",
+                    )],
+                })
                 print("Okay, cancelled.")
                 continue
         print(out["messages"][-1].content)

@@ -1,7 +1,10 @@
-"""HTTP API for your agent (Day 12). Run: uvicorn app.api:app --reload"""
+"""HTTP API for the SMB Vendor Bill Processing Agent."""
+from collections import defaultdict
+from threading import Lock
+
 from dotenv import load_dotenv
-from fastapi import FastAPI
-from langchain_core.messages import HumanMessage
+from fastapi import FastAPI, HTTPException
+from langchain_core.messages import HumanMessage, ToolMessage
 from pydantic import BaseModel, Field
 
 from app.graph import build_graph
@@ -9,6 +12,7 @@ from app.graph import build_graph
 load_dotenv()
 app = FastAPI(title="Agent API")
 graph = build_graph()
+_thread_locks: defaultdict[str, Lock] = defaultdict(Lock)
 
 
 class ChatIn(BaseModel):
@@ -19,6 +23,11 @@ class ChatIn(BaseModel):
 class ApproveIn(BaseModel):
     thread_id: str = Field(min_length=1, max_length=100)
     approve: bool
+    action_id: str = Field(min_length=1, max_length=200)
+
+
+def _config(thread_id: str):
+    return {"configurable": {"thread_id": thread_id}}
 
 
 @app.get("/health")
@@ -28,17 +37,47 @@ def health():
 
 @app.post("/chat")
 def chat(body: ChatIn):
-    out = graph.invoke({"messages": [HumanMessage(content=body.message)]}, {"configurable": {"thread_id": body.thread_id}})
-    return {"reply": out["messages"][-1].content, "pending_action": out.get("pending_action")}
+    config = _config(body.thread_id)
+    with _thread_locks[body.thread_id]:
+        existing = graph.get_state(config).values
+        pending = existing.get("pending_action")
+        if pending:
+            return {
+                "reply": "A sensitive action is awaiting a decision. Approve or reject that pending action first.",
+                "pending_action": pending,
+            }
+        out = graph.invoke({"messages": [HumanMessage(content=body.message)]}, config)
+        return {"reply": out["messages"][-1].content, "pending_action": out.get("pending_action")}
 
 
 @app.post("/approve")
 def approve(body: ApproveIn):
-    config = {"configurable": {"thread_id": body.thread_id}}
-    if not body.approve:
-        graph.update_state(config, {"pending_action": None})
-        return {"reply": "Okay, I won't do that.", "pending_action": None}
-    # Run the waiting tool call, then let the agent answer.
-    graph.update_state(config, {"approved": True}, as_node="agent")
-    out = graph.invoke(None, config)
-    return {"reply": out["messages"][-1].content, "pending_action": out.get("pending_action")}
+    config = _config(body.thread_id)
+    with _thread_locks[body.thread_id]:
+        values = graph.get_state(config).values
+        pending = values.get("pending_action")
+        if not pending or not pending.get("id"):
+            raise HTTPException(status_code=409, detail="No valid pending action to decide.")
+        if body.action_id != pending["id"]:
+            raise HTTPException(status_code=409, detail="Approval does not match the pending action.")
+
+        if not body.approve:
+            graph.update_state(config, {
+                "pending_action": None,
+                "approved_action_id": None,
+                "approved": False,
+                "execute_tools": False,
+                "rejected_action_ids": list(dict.fromkeys([
+                    *values.get("rejected_action_ids", []), pending["id"],
+                ])),
+                "messages": [ToolMessage(
+                    tool_call_id=pending["id"], content="Action rejected and permanently cancelled for this tool call.",
+                )],
+            })
+            return {"reply": "Okay, I won't do that.", "pending_action": None}
+
+        graph.update_state(config, {
+            "approved_action_id": pending["id"], "approved": False,
+        }, as_node="agent")
+        out = graph.invoke(None, config)
+        return {"reply": out["messages"][-1].content, "pending_action": out.get("pending_action")}
