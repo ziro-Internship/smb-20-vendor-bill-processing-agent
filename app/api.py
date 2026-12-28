@@ -1,6 +1,7 @@
 
 """HTTP API for the SMB Vendor Bill Processing Agent."""
 
+import logging
 from collections import defaultdict
 from pathlib import Path
 from threading import Lock
@@ -15,21 +16,27 @@ from app.graph import build_graph
 
 load_dotenv()
 
+logger = logging.getLogger(__name__)
+
 app = FastAPI(title="Agent API")
 graph = build_graph()
 _thread_locks: defaultdict[str, Lock] = defaultdict(Lock)
 
+
 class ChatIn(BaseModel):
     thread_id: str = Field(min_length=1, max_length=100)
     message: str = Field(min_length=1, max_length=4000)
+
 
 class ApproveIn(BaseModel):
     thread_id: str = Field(min_length=1, max_length=100)
     approve: bool
     action_id: str = Field(min_length=1, max_length=200)
 
+
 def _config(thread_id: str):
     return {"configurable": {"thread_id": thread_id}}
+
 
 @app.get("/")
 def home():
@@ -38,97 +45,131 @@ def home():
     if not index_file.is_file():
         raise HTTPException(
             status_code=404,
-            detail="Web chat page not found."
+            detail="Web chat page not found.",
         )
 
     return FileResponse(index_file, media_type="text/html")
 
+
 @app.get("/health")
 def health():
     return {"ok": True}
+
 
 @app.post("/chat")
 def chat(body: ChatIn):
     config = _config(body.thread_id)
 
     with _thread_locks[body.thread_id]:
-        existing = graph.get_state(config).values
-        pending = existing.get("pending_action")
+        try:
+            existing = graph.get_state(config).values
+            pending = existing.get("pending_action")
 
-        if pending:
+            if pending:
+                return {
+                    "reply": (
+                        "A sensitive action is awaiting a decision. "
+                        "Approve or reject that pending action first."
+                    ),
+                    "pending_action": pending,
+                }
+
+            out = graph.invoke(
+                {"messages": [HumanMessage(content=body.message)]},
+                config,
+            )
+
             return {
-                "reply": "A sensitive action is awaiting a decision. Approve or reject that pending action first.",
-                "pending_action": pending,
+                "reply": out["messages"][-1].content,
+                "pending_action": out.get("pending_action"),
             }
 
-        out = graph.invoke(
-            {"messages": [HumanMessage(content=body.message)]},
-            config
-        )
+        except Exception:
+            logger.exception(
+                "Agent chat execution failed for thread %s",
+                body.thread_id,
+            )
+            raise HTTPException(
+                status_code=500,
+                detail="Agent execution failed.",
+            ) from None
 
-        return {
-            "reply": out["messages"][-1].content,
-            "pending_action": out.get("pending_action"),
-        }
 
 @app.post("/approve")
 def approve(body: ApproveIn):
     config = _config(body.thread_id)
 
     with _thread_locks[body.thread_id]:
-        values = graph.get_state(config).values
-        pending = values.get("pending_action")
+        try:
+            values = graph.get_state(config).values
+            pending = values.get("pending_action")
 
-        if not pending or not pending.get("id"):
-            raise HTTPException(
-                status_code=409,
-                detail="No valid pending action to decide."
-            )
+            if not pending or not pending.get("id"):
+                raise HTTPException(
+                    status_code=409,
+                    detail="No valid pending action to decide.",
+                )
 
-        if body.action_id != pending["id"]:
-            raise HTTPException(
-                status_code=409,
-                detail="Approval does not match the pending action."
-            )
+            if body.action_id != pending["id"]:
+                raise HTTPException(
+                    status_code=409,
+                    detail="Approval does not match the pending action.",
+                )
 
-        if not body.approve:
+            if not body.approve:
+                graph.update_state(
+                    config,
+                    {
+                        "pending_action": None,
+                        "approved_action_id": None,
+                        "approved": False,
+                        "execute_tools": False,
+                        "rejected_action_ids": list(dict.fromkeys([
+                            *values.get("rejected_action_ids", []),
+                            pending["id"],
+                        ])),
+                        "messages": [
+                            ToolMessage(
+                                tool_call_id=pending["id"],
+                                content=(
+                                    "Action rejected and permanently "
+                                    "cancelled for this tool call."
+                                ),
+                            )
+                        ],
+                    },
+                )
+
+                return {
+                    "reply": "Okay, I won't do that.",
+                    "pending_action": None,
+                }
+
             graph.update_state(
                 config,
                 {
-                    "pending_action": None,
-                    "approved_action_id": None,
+                    "approved_action_id": pending["id"],
                     "approved": False,
-                    "execute_tools": False,
-                    "rejected_action_ids": list(dict.fromkeys([
-                        *values.get("rejected_action_ids", []),
-                        pending["id"],
-                    ])),
-                    "messages": [
-                        ToolMessage(
-                            tool_call_id=pending["id"],
-                            content="Action rejected and permanently cancelled for this tool call.",
-                        )
-                    ],
                 },
+                as_node="agent",
             )
 
+            out = graph.invoke(None, config)
+
             return {
-                "reply": "Okay, I won't do that.",
-                "pending_action": None,
+                "reply": out["messages"][-1].content,
+                "pending_action": out.get("pending_action"),
             }
 
-        graph.update_state(
-            config,
-            {
-                "approved_action_id": pending["id"],
-                "approved": False,
-            },
-            as_node="agent",
-        )
+        except HTTPException:
+            raise
 
-        out = graph.invoke(None, config)
-
-        return {
-            "reply": out["messages"][-1].content,
-            "pending_action": out.get("pending_action"),
-        }
+        except Exception:
+            logger.exception(
+                "Agent approval execution failed for thread %s",
+                body.thread_id,
+            )
+            raise HTTPException(
+                status_code=500,
+                detail="Agent execution failed.",
+            ) from None
