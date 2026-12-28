@@ -76,6 +76,54 @@ class OfflineLLM:
         text = last.content if isinstance(last, HumanMessage) else ""
         text = text if isinstance(text, str) else str(text)
 
+        # Detect requests to prepare or draft a vendor message.
+        prepare_request = re.search(
+            r"\b(?:prepare|draft|compose)\b.*\bmessage\b"
+            r"|\buse\s+send_message\b",
+            text,
+            re.I,
+        )
+
+        if prepare_request:
+            recipient_match = re.search(
+                r"\bmessage\s+to\s+(.+?)(?:\s+(?:asking|saying|with\s+the\s+text|"
+                r"about)\b|[.!?]|$)",
+                text,
+                re.I,
+            )
+
+            recipient = (
+                recipient_match.group(1).strip()
+                if recipient_match
+                else ""
+            )
+
+            invoice_match = re.search(
+                r"\bINV-[A-Z0-9-]+\b",
+                text,
+                re.I,
+            )
+
+            invoice_reference = (
+                f"invoice {invoice_match.group(0)}"
+                if invoice_match
+                else "your pending invoice"
+            )
+
+            message = (
+                f"Hello {recipient}, could you please share an update "
+                f"on the status of {invoice_reference}? Thank you."
+            )
+
+            return _call(
+                "send_message",
+                {
+                    "to": recipient,
+                    "text": message,
+                },
+            )
+
+        # Existing simple send command.
         sent = re.search(
             r"(?:send|message)\s+(\w+)\s*[:,-]\s*(.+)",
             text,
@@ -91,6 +139,7 @@ class OfflineLLM:
                 },
             )
 
+        # Read-only dataset search.
         if DATA_QUERY_PATTERN.search(text):
             return _call(
                 "search_records",
@@ -111,8 +160,9 @@ class OfflineLLM:
 
         return AIMessage(
             content=(
-                "I can look up records ('find <name or city>') "
-                "or send a message ('send <name>: <text>')."
+                "I can look up records ('find <name or city>'), "
+                "prepare a vendor message, or send a message "
+                "('send <name>: <text>')."
             )
         )
 
