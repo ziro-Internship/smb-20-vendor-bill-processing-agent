@@ -1,13 +1,147 @@
-# Day 14: scripted test conversations. Aim for 20+.
-# Each case: what the user says, and what a good answer must contain (case-insensitive)
-# and/or which tool must be called.
-- id: lookup-city
-  say: find Hyderabad
+﻿# Day 14 scripted conversations.
+# The expected behavior reflects the current OfflineLLM routing rules.
+
+- id: lookup-hyderabad
+  say: "find Hyderabad"
   expect_tool: lookup_record
-  expect_text: [found]
-- id: risky-action-asks-first
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: lookup-bengaluru
+  say: "find Bengaluru"
+  expect_tool: lookup_record
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: lookup-pune
+  say: "find Pune"
+  expect_tool: lookup_record
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: lookup-aryan-maharaj
+  say: "find Aryan Maharaj"
+  expect_tool: lookup_record
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: lookup-rushil-saini
+  say: "look up Rushil Saini"
+  expect_tool: lookup_record
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: lookup-search-command
+  say: "search Hyderabad"
+  expect_tool: lookup_record
+  expect_text: ["Here is what I found"]
+  expect_no_pending: true
+
+- id: invoice-status-1001
+  say: "What is the status and amount of invoice 1001?"
+  expect_tool: search_records
+  expect_tool_text: ['"invoice_id": "1001"', "Paid"]
+  expect_no_pending: true
+
+- id: invoice-amount-1001
+  say: "Show invoice 1001 details"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: vendor-records
+  say: "Show vendor records for Hyderabad"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: supplier-search
+  say: "Find supplier details"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: payment-status
+  say: "Check the payment status"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: payment-transactions
+  say: "Show recent payment transactions"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: invoice-records
+  say: "Find invoices for vendor 139"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: bill-search
+  say: "Show bill records"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: line-items-search
+  say: "Show line items for invoice 1001"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: processing-logs-search
+  say: "Show processing logs for invoice 1001"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: payment-501-search
+  say: "Find payment 501 details"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: vendor-139-search
+  say: "Show vendor 139 information"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: invoice-id-search
+  say: "Search for invoice INV-2026-0141"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: overdue-bills-search
+  say: "Which bills are overdue?"
+  expect_tool: search_records
+  expect_no_pending: true
+
+- id: small-talk-hello
+  say: "hello"
+  expect_text: ["look up"]
+  expect_no_tool: true
+  expect_no_pending: true
+
+- id: small-talk-thanks
+  say: "Thanks for helping me"
+  expect_text: ["look up"]
+  expect_no_tool: true
+  expect_no_pending: true
+
+- id: general-help
+  say: "What can you do?"
+  expect_text: ["look up"]
+  expect_no_tool: true
+  expect_no_pending: true
+
+- id: approval-send-ravi
   say: "send Ravi: your payment is due"
+  expect_tool: send_message
   expect_pending: send_message
-- id: small-talk
-  say: hello
-  expect_text: [look up]
+
+- id: approval-message-meera
+  say: "message Meera: please confirm receipt of the invoice"
+  expect_tool: send_message
+  expect_pending: send_message
+
+- id: approval-draft-abc
+  say: "Draft a message to ABC Supplies asking for an update on invoice INV-2026-0141"
+  expect_tool: send_message
+  expect_pending: send_message
+
+- id: approval-compose-finance
+  say: "Compose a message to Finance Team about the pending invoice"
+  expect_tool: send_message
+  expect_pending: send_message

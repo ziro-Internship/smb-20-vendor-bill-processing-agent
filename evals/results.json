@@ -1,0 +1,274 @@
+{
+  "evaluation_mode": "OfflineLLM",
+  "generated_at": "2026-12-28T19:53:35+05:30",
+  "total": 27,
+  "passed": 27,
+  "failed": 0,
+  "pass_rate": 100.0,
+  "results": [
+    {
+      "id": "lookup-hyderabad",
+      "input": "find Hyderabad",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "lookup-bengaluru",
+      "input": "find Bengaluru",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "lookup-pune",
+      "input": "find Pune",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "lookup-aryan-maharaj",
+      "input": "find Aryan Maharaj",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "lookup-rushil-saini",
+      "input": "look up Rushil Saini",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "lookup-search-command",
+      "input": "search Hyderabad",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "lookup_record"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "invoice-status-1001",
+      "input": "What is the status and amount of invoice 1001?",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "invoice-amount-1001",
+      "input": "Show invoice 1001 details",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "vendor-records",
+      "input": "Show vendor records for Hyderabad",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "supplier-search",
+      "input": "Find supplier details",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "payment-status",
+      "input": "Check the payment status",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "payment-transactions",
+      "input": "Show recent payment transactions",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "invoice-records",
+      "input": "Find invoices for vendor 139",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "bill-search",
+      "input": "Show bill records",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "line-items-search",
+      "input": "Show line items for invoice 1001",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "processing-logs-search",
+      "input": "Show processing logs for invoice 1001",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "payment-501-search",
+      "input": "Find payment 501 details",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "vendor-139-search",
+      "input": "Show vendor 139 information",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "invoice-id-search",
+      "input": "Search for invoice INV-2026-0141",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "overdue-bills-search",
+      "input": "Which bills are overdue?",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "search_records"
+      ],
+      "pending_action": null
+    },
+    {
+      "id": "small-talk-hello",
+      "input": "hello",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [],
+      "pending_action": null
+    },
+    {
+      "id": "small-talk-thanks",
+      "input": "Thanks for helping me",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [],
+      "pending_action": null
+    },
+    {
+      "id": "general-help",
+      "input": "What can you do?",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [],
+      "pending_action": null
+    },
+    {
+      "id": "approval-send-ravi",
+      "input": "send Ravi: your payment is due",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "send_message"
+      ],
+      "pending_action": "send_message"
+    },
+    {
+      "id": "approval-message-meera",
+      "input": "message Meera: please confirm receipt of the invoice",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "send_message"
+      ],
+      "pending_action": "send_message"
+    },
+    {
+      "id": "approval-draft-abc",
+      "input": "Draft a message to ABC Supplies asking for an update on invoice INV-2026-0141",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "send_message"
+      ],
+      "pending_action": "send_message"
+    },
+    {
+      "id": "approval-compose-finance",
+      "input": "Compose a message to Finance Team about the pending invoice",
+      "status": "PASS",
+      "problems": [],
+      "tools_used": [
+        "send_message"
+      ],
+      "pending_action": "send_message"
+    }
+  ]
+}
