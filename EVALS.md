@@ -60,3 +60,19 @@ Main failures: None.
 - evals/results.json — machine-readable evaluation results.
 - evals/report.md — detailed per-case results.
 - EVALS.md — methodology, summary and findings.
+
+## Day 15 — Langfuse Dashboard Verification
+
+The v2 evaluation traces were verified in the Langfuse Japan dashboard.
+
+| Observation | Result |
+|---|---:|
+| Root traces received | 27 |
+| Child observations | 182 |
+| Evaluation cases passed | 27 |
+| Evaluation failures | 0 |
+| Pass rate | 100.00% |
+
+Named traces use the `day15-eval-*` naming convention.
+
+Dashboard visibility confirms that trace data was received and is available for inspection.

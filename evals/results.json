@@ -1,6 +1,7 @@
 {
   "evaluation_mode": "OfflineLLM",
-  "generated_at": "2026-12-28T19:53:35+05:30",
+  "generated_at": "2026-12-28T21:15:12+05:30",
+  "langfuse_configured": true,
   "total": 27,
   "passed": 27,
   "failed": 0,

@@ -13,6 +13,7 @@ from langchain_core.messages import HumanMessage, ToolMessage
 from pydantic import BaseModel, Field
 
 from app.graph import build_graph
+from app.tracing import with_langfuse_tracing
 
 load_dotenv()
 
@@ -76,7 +77,7 @@ def chat(body: ChatIn):
 
             out = graph.invoke(
                 {"messages": [HumanMessage(content=body.message)]},
-                config,
+                with_langfuse_tracing(config, run_name="agent-chat"),
             )
 
             return {
@@ -154,7 +155,7 @@ def approve(body: ApproveIn):
                 as_node="agent",
             )
 
-            out = graph.invoke(None, config)
+            out = graph.invoke(None, with_langfuse_tracing(config, run_name="agent-approval"))
 
             return {
                 "reply": out["messages"][-1].content,
