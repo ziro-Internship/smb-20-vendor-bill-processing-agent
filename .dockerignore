@@ -4,10 +4,10 @@
 .venv/
 venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .git/
-.github/
-*.pyc
-*.pyo
-*.log
-evals/results.json
+.idea/
+.vscode/
+htmlcov/
+.coverage
